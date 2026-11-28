@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tianxin Wei</title>
+  <meta name="description" content="Tianxin Wei — AI Research Scientist at Meta AI, Ph.D. from UIUC. Research on adaptive and personalized LLM agents: self-improving systems, long-horizon agent post-training, memory, and continual learning.">
+  <meta name="author" content="Tianxin Wei">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tianxin Wei">
+  <meta property="og:description" content="AI Research Scientist at Meta AI. Adaptive and personalized LLM agents, self-improving systems, memory, and continual learning.">
+  <meta property="og:url" content="https://weitianxin.github.io/">
+  <meta property="og:image" content="https://weitianxin.github.io/images/wtx_mori_2.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@wei_tianxin">
   <link rel="icon" type="image/png" href="images/572.png">
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <!-- AOS: Animate On Scroll -->
@@ -33,7 +42,9 @@
       color: var(--text);
       line-height: 1.7;
       font-size: 16px;
-      background: var(--bg);
+      background-color: #f5f6f8;
+      background-image: radial-gradient(#dde2ea 1px, transparent 1px);
+      background-size: 22px 22px;
     }
 
     /* Navigation */
@@ -48,7 +59,7 @@
     }
 
     nav .nav-inner {
-      max-width: 960px;
+      max-width: 1200px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -106,107 +117,207 @@
       padding: 0 40px;
     }
 
-    /* Hero Section */
-    .hero {
-      padding: 60px 0 48px;
-      display: flex;
-      gap: 56px;
-      align-items: flex-start;
+    /* Two-column layout: sticky profile card + content card */
+    .layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 32px 0;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
     }
 
-    .hero-photo {
-      flex-shrink: 0;
+    .sidebar,
+    .main {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(26, 42, 58, 0.04), 0 8px 24px rgba(26, 42, 58, 0.04);
     }
 
-    .hero-photo img {
-      width: 200px;
-      height: 200px;
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      padding: 28px 22px 22px;
+      text-align: center;
+    }
+
+    .side-photo {
+      width: 136px;
+      height: 136px;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid var(--border);
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px var(--border), 0 6px 18px rgba(26, 42, 58, 0.12);
     }
 
-    .hero-photo img:hover {
-      transform: scale(1.05);
-      box-shadow: 0 8px 30px rgba(44, 82, 130, 0.15);
-    }
-
-    .hero-info h1 {
+    .sidebar h1 {
+      margin-top: 14px;
       font-family: 'Crimson Pro', Georgia, serif;
-      font-size: 40px;
+      font-size: 28px;
       font-weight: 600;
+      line-height: 1.2;
       color: var(--primary);
-      margin-bottom: 6px;
-      letter-spacing: -0.5px;
     }
 
-    .hero-info .subtitle {
-      font-size: 16px;
-      color: var(--text-light);
-      margin-bottom: 18px;
-      line-height: 1.6;
-    }
-
-    .hero-info .subtitle a {
-      color: var(--accent);
-      text-decoration: none;
+    .side-title {
+      margin-top: 6px;
+      font-size: 14.5px;
       font-weight: 500;
-    }
-
-    .hero-info .subtitle a:hover {
-      text-decoration: underline;
-    }
-
-    .hero-bio {
-      font-size: 15px;
       color: var(--text);
-      line-height: 1.75;
-      margin-bottom: 20px;
+      line-height: 1.5;
     }
 
-    .hero-links {
+    .side-edu {
+      margin-top: 4px;
+      font-size: 13.5px;
+      color: var(--text-light);
+    }
+
+    .sidebar a { color: var(--accent); text-decoration: none; }
+    .sidebar a:hover { text-decoration: underline; }
+
+    .side-links {
+      margin: 18px 0 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      text-align: left;
+    }
+
+    .side-links a {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .hero-links a {
-      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 16px;
+      gap: 9px;
+      padding: 7px 10px;
+      border-radius: 8px;
       font-size: 14px;
       font-weight: 500;
+      color: var(--text);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .side-links a i {
+      width: 16px;
+      text-align: center;
       color: var(--accent);
-      border: 1.5px solid var(--accent);
-      border-radius: 20px;
+    }
+
+    .side-links a:hover {
+      background: var(--accent-light);
+      color: var(--accent);
       text-decoration: none;
-      transition: all 0.25s ease;
     }
 
-    .hero-links a i {
+    .main {
+      min-width: 0;
+      padding: 4px 44px 44px;
+    }
+
+    .about-bio {
+      font-size: 15.5px;
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+
+    /* WeChat button: WeChat green so it stands out */
+    .sidebar a.wechat-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
       font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      background: #07c160;
+      box-shadow: 0 2px 8px rgba(7, 193, 96, 0.3);
+      transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     }
 
-    .hero-links a:hover {
-      background: var(--accent);
-      color: #fff;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(44, 82, 130, 0.25);
+    .sidebar a.wechat-btn:hover {
+      background: #06ad56;
+      box-shadow: 0 4px 14px rgba(7, 193, 96, 0.45);
+      transform: translateY(-1px);
+      text-decoration: none;
     }
+
+    /* WeChat modal */
+    .wechat-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 32, 0.6);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s;
+    }
+
+    .wechat-modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .wechat-card {
+      position: relative;
+      width: min(360px, 86vw);
+      padding: 24px 24px 16px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      transform: scale(0.94);
+      transition: transform 0.25s ease;
+    }
+
+    .wechat-modal.open .wechat-card { transform: scale(1); }
+
+    .wechat-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .wechat-card p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--text-light);
+    }
+
+    .wechat-close {
+      position: absolute;
+      top: 6px;
+      right: 12px;
+      border: none;
+      background: none;
+      font-size: 26px;
+      line-height: 1;
+      color: var(--text-light);
+      cursor: pointer;
+    }
+
+    .wechat-close:hover { color: var(--primary); }
 
     .job-seeking {
-      display: inline-block;
-      background: linear-gradient(135deg, #fff5f5, #fed7d7);
-      color: var(--highlight);
-      font-size: 14px;
+      display: block;
+      margin-top: 12px;
+      text-align: left;
+      line-height: 1.5;
+      background: #e8f8ef;
+      color: #0f7a3d;
+      font-size: 13px;
       font-weight: 600;
-      padding: 8px 18px;
-      border-radius: 6px;
-      border-left: 3px solid var(--highlight);
-      animation: pulse-subtle 3s ease-in-out infinite;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border-left: 3px solid #07c160;
     }
 
     @keyframes pulse-subtle {
@@ -214,43 +325,9 @@
       50% { opacity: 0.8; }
     }
 
-    /* Research Interests */
-    .research-interests {
-      padding: 0 0 12px;
-    }
-
-    .research-interests ul {
-      list-style: none;
-      padding: 0;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px 24px;
-    }
-
-    .research-interests li {
-      font-size: 15px;
-      color: var(--text);
-      padding: 10px 16px;
-      background: var(--bg-alt);
-      border-radius: 6px;
-      border-left: 3px solid var(--accent);
-      line-height: 1.5;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .research-interests li:hover {
-      transform: translateX(4px);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    }
-
-    .research-interests li strong {
-      color: var(--primary);
-      font-weight: 600;
-    }
-
     /* Section Styling */
     section {
-      padding: 48px 0 0;
+      padding: 40px 0 0;
     }
 
     .section-title {
@@ -261,8 +338,47 @@
       margin-bottom: 24px;
       padding-bottom: 10px;
       border-bottom: 2px solid var(--primary);
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0 12px;
     }
+
+    .section-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 15px;
+    }
+
+    .section-sub {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 400;
+      color: #8a99ad;
+      margin-left: 2px;
+    }
+
+    /* NEW tag on recent news */
+    .new-tag {
+      display: inline-block;
+      margin-right: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--highlight);
+    }
+
+    /* First / co-first author stripe */
+    .pub-item.first-author {
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
 
     /* Education & Experience */
     .timeline {
@@ -353,19 +469,28 @@
     }
 
     /* News */
-    .news-container {
-      max-height: 300px;
-      overflow-y: auto;
-      padding-right: 8px;
+    .news-container .news-item.collapsed {
+      display: none;
     }
 
-    .news-container::-webkit-scrollbar {
-      width: 4px;
+    .show-more-btn {
+      display: block;
+      margin: 12px auto 0;
+      padding: 7px 22px;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg);
+      color: var(--accent);
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.25s ease;
     }
 
-    .news-container::-webkit-scrollbar-thumb {
-      background: var(--border);
-      border-radius: 2px;
+    .show-more-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-light);
     }
 
     .news-item {
@@ -388,7 +513,8 @@
 
     .news-date {
       flex-shrink: 0;
-      width: 90px;
+      width: 104px;
+      white-space: nowrap;
       font-weight: 600;
       color: var(--text-light);
       font-size: 14px;
@@ -412,6 +538,8 @@
     }
 
     /* Publications */
+    span.pub-title:hover { color: var(--primary); }
+
     .pub-note {
       font-size: 14px;
       color: var(--text-light);
@@ -824,9 +952,10 @@
       padding: 48px 0 32px;
       color: var(--text-light);
       font-size: 14px;
-      border-top: 1px solid var(--border);
-      margin-top: 48px;
+      margin-top: 24px;
     }
+
+    .footer-note { margin-bottom: 16px; }
 
     /* Back to top button */
     .back-to-top {
@@ -862,21 +991,421 @@
     }
 
     /* Responsive */
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 20px 16px 0; gap: 16px; }
+      .sidebar { position: static; }
+      .side-links { grid-template-columns: repeat(3, 1fr); }
+      .main { padding: 4px 24px 32px; }
+    }
+
     @media (max-width: 768px) {
       .container { padding: 0 20px; }
-      .hero { flex-direction: column; gap: 24px; align-items: center; text-align: center; }
-      .hero-info h1 { font-size: 32px; }
-      .hero-links { justify-content: center; }
-      .research-interests ul { grid-template-columns: 1fr; }
+      .side-links { grid-template-columns: 1fr 1fr; }
+      .main { padding: 4px 18px 28px; }
+      .ri-grid { grid-template-columns: 1fr; }
       .awards-grid { grid-template-columns: 1fr; }
       nav .nav-links a { margin-left: 14px; font-size: 13px; }
       .pub-filter { gap: 6px; }
+      nav { padding: 0 16px; }
+      nav .nav-name { display: none; }
+      nav .nav-inner { justify-content: flex-start; }
+      nav .nav-links { overflow-x: auto; white-space: nowrap; scrollbar-width: none; min-width: 0; max-width: 100%; }
+      nav .nav-links a:first-child { margin-left: 0; }
       .filter-btn { padding: 5px 12px; font-size: 13px; }
     }
+
+    /* =========================================================
+       Minimal theme: one accent, quiet surfaces, type-first.
+       Delete this block to return to the previous look.
+       ========================================================= */
+    :root {
+      --accent: #1f4e8c;
+      --accent-light: #eef3fa;
+      --text: #2b2f36;
+      --text-light: #7a828e;
+      --border: #e7e8eb;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    body {
+      background-color: #f7f5f0;
+      background-image: none;
+    }
+
+    nav { background: rgba(247, 245, 240, 0.85); border-bottom-color: transparent; }
+
+    .sidebar, .main {
+      box-shadow: none;
+      border-color: rgba(231, 232, 235, 0.9);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.8);
+      -webkit-backdrop-filter: blur(10px) saturate(1.1);
+      backdrop-filter: blur(10px) saturate(1.1);
+    }
+
+
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* no hover jumps anywhere */
+
+    /* Section headings: icon + serif title + quiet mono note, no rule */
+    .section-title {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 20px;
+      font-size: 25px;
+    }
+
+    .section-icon {
+      width: 24px;
+      height: auto;
+      justify-content: center;
+      background: none;
+      color: var(--accent);
+      font-size: 17px;
+    }
+
+    .section-sub { font-size: 14px; color: #9aa1ab; }
+
+    section + section { border-top: 1px solid var(--border); margin-top: 40px; }
+
+    /* About */
+    .thesis {
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 27px;
+      line-height: 1.4;
+      color: var(--primary);
+      margin-bottom: 16px;
+      letter-spacing: -0.2px;
+    }
+
+    .thesis em { font-style: italic; color: var(--accent); }
+
+    .about-bio { color: var(--text-light); font-size: 16px; }
+    .about-bio strong { color: var(--text); }
+
+
+
+
+    /* Education & Experience */
+    .timeline-item { padding: 14px 0; border-bottom-color: transparent; }
+    .timeline-item:hover { background: none; }
+    /* logos: fixed column, top-aligned with the title, wordmarks capped by height */
+    /* logos: identical square tiles, top-aligned with the title */
+    .timeline-item { align-items: flex-start; gap: 20px; }
+    .timeline-logo, #education .timeline-logo {
+      width: 56px;
+      height: 56px;
+      padding: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      justify-content: center;
+      align-items: center;
+    }
+    .timeline-logo img, #education .timeline-logo img {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      object-fit: contain;
+    }
+    .timeline-logo .fa-amazon { font-size: 30px; color: #232f3e; }
+    .timeline-content .timeline-date { font-family: var(--mono); font-size: 13.5px; }
+    .timeline-content h3 { font-size: 17px; }
+    .timeline-content .timeline-detail { font-size: 15px; }
+
+    /* News */
+    .news-item { padding: 7px 0; border-bottom: none; }
+    .news-item:hover { background: none; }
+    .news-date { font-family: var(--mono); font-size: 13.5px; font-weight: 400; padding-top: 2px; width: 118px; }
+    .news-item { font-size: 15.5px; }
+    .new-tag { font-family: var(--mono); }
+
+    /* Publications */
+    .pub-note { font-style: normal; font-size: 14px; }
+
+    .filter-btn {
+      border: none;
+      background: none;
+      padding: 5px 12px;
+      font-size: 14.5px;
+      border-radius: 6px;
+    }
+
+    .filter-btn:hover { background: var(--accent-light); }
+    .filter-btn.active { background: var(--primary); color: #fff; box-shadow: none; }
+    .filter-count { font-family: var(--mono); font-size: 12px; }
+
+    .pub-item { padding: 16px 0 16px 16px; border-bottom: none; border-radius: 0; }
+    .pub-item:hover { background: none; }
+    .pub-item.first-author { box-shadow: inset 2px 0 0 var(--accent); }
+
+    .pub-venue { font-family: var(--mono); font-size: 13.5px; color: var(--text-light); }
+    .pub-title { font-size: 17px; }
+    .pub-authors { font-size: 15px; }
+    .pub-venue em { color: var(--text); font-weight: 500; }
+
+    .pub-insight {
+      background: none;
+      border-left: none;
+      padding: 0;
+      font-size: 15px;
+      color: var(--text);
+      font-style: italic;
+    }
+
+    .pub-insight::before { content: '\2192  '; font-style: normal; color: var(--accent); }
+
+    .pub-tags { display: none; }
+
+    .pub-link {
+      border: none;
+      padding: 0;
+      margin-right: 14px;
+      font-size: 14px;
+      border-radius: 0;
+    }
+
+    .pub-link:hover { background: none; color: var(--primary); text-decoration: underline; }
+
+    .pub-section-header { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--text-light); padding-left: 0; }
+
+    /* Awards */
+    .awards-grid { gap: 6px 32px; }
+
+    .award-item {
+      padding: 4px 0 4px 14px;
+      background: none;
+      border-left: 2px solid var(--border);
+      border-radius: 0;
+      font-size: 15.5px;
+    }
+
+    .service-text { font-size: 15.5px; }
+
+    /* Sidebar type */
+    .side-title { font-size: 15.5px; }
+    .side-edu { font-size: 14.5px; }
+    .side-links a { font-size: 15px; }
+    .job-seeking { font-size: 14px; }
+
+    .bg-note { font-family: var(--mono); font-size: 12px; color: #a3a9b2; }
+
+    /* ---------- Framed tiles (shared language with the logo tiles) ---------- */
+    .tile-icon {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--accent);
+      font-size: 16px;
+    }
+
+    /* section headings: icon in a small tile */
+    .section-icon {
+      width: 38px;
+      height: 38px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-size: 16px;
+    }
+
+    /* research interests: 2x2 framed cards */
+
+
+
+    /* awards: framed cards with icon tiles */
+    .awards-grid { gap: 12px; }
+
+    .award-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      background: #fbfbfa;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .award-item .tile-icon { width: 36px; height: 36px; font-size: 15px; color: var(--gold); }
+
+    /* publication venue as a small framed label */
+    .pub-venue em {
+      display: inline-block;
+      padding: 1px 9px;
+      margin-right: 4px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--primary);
+    }
+
+    /* sidebar links: each in its own tile */
+    .side-links { gap: 8px; }
+
+    .side-links a {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      padding: 7px 10px;
+    }
+
+    .side-links a:hover { border-color: var(--accent); background: var(--accent-light); }
+
+    /* ---------- Research directions: framed cards with keyword chips ---------- */
+    .ri-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .ri-card {
+      position: relative;
+      padding: 16px 18px 18px;
+      background: #fbfbfa;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .ri-card:hover { border-color: #c9d4e4; background: #fff; }
+
+    .ri-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ri-num {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: #a3a9b2;
+    }
+
+    .ri-badge {
+      margin-left: auto;
+      padding: 2px 9px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--accent-light);
+      border: 1px solid #cfdcef;
+      border-radius: 999px;
+    }
+
+    .ri-card h3 {
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .ri-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .ri-tags span {
+      padding: 2px 10px;
+      font-size: 13.5px;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .ri-now { background: #fff; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+    .ri-now .tile-icon { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* ---------- Publication filters: framed chips with icons + count badges ---------- */
+    .pub-filter { gap: 8px; margin-bottom: 28px; }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px 6px 11px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .filter-btn i { font-size: 13px; color: var(--accent); }
+
+    .filter-btn:hover { border-color: var(--accent); background: var(--accent-light); color: var(--accent); }
+
+    .filter-count {
+      margin-left: 2px;
+      min-width: 24px;
+      padding: 0 6px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 20px;
+      text-align: center;
+      color: var(--text-light);
+      background: #f1f2f4;
+      border-radius: 6px;
+      opacity: 1;
+    }
+
+    .filter-btn.active { color: #fff; background: var(--primary); border-color: var(--primary); }
+    .filter-btn.active i { color: #fff; }
+    .filter-btn.active .filter-count { color: #fff; background: rgba(255, 255, 255, 0.18); }
+
+    /* ---------- About: compact first screen ---------- */
+    #about { padding-top: 28px; }
+    #about .section-title { margin-bottom: 14px; }
+
+    .thesis {
+      font-size: 21px;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .thesis strong { font-weight: 600; color: var(--primary); }
+
+    .ri-grid { gap: 10px; margin-top: 0; }
+    .ri-card { padding: 12px 14px; border-radius: 14px; }
+    .ri-head { margin-bottom: 8px; gap: 10px; }
+    .ri-head .tile-icon { width: 32px; height: 32px; border-radius: 9px; font-size: 13px; }
+    .ri-card h3 { font-size: 18px; margin: 0; line-height: 1.2; }
+    .ri-badge { font-size: 11px; padding: 1px 8px; }
+    .ri-tags { gap: 5px; }
+    .ri-tags span { font-size: 12.5px; padding: 1px 8px; border-radius: 7px; }
+
+    /* About: one-line headline + compact bio */
+    .thesis { font-size: 22px; line-height: 1.35; margin-bottom: 6px; }
+    #about .about-bio { font-size: 15px; line-height: 1.65; margin-bottom: 14px; }
+    .ri-tags span { font-size: 12px; padding: 0 7px; line-height: 20px; }
+    .ri-tags { gap: 4px; }
   </style>
 </head>
 
 <body>
+
+<!-- Animated network background (behind everything) -->
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
 
 <!-- Navigation -->
 <nav>
@@ -884,6 +1413,7 @@
     <a href="#" class="nav-name">Tianxin Wei</a>
     <div class="nav-links">
       <a href="#about">About</a>
+      <a href="#education">Education</a>
       <a href="#experience">Experience</a>
       <a href="#news">News</a>
       <a href="#publications">Publications</a>
@@ -893,47 +1423,58 @@
   </div>
 </nav>
 
-<div class="container">
+<div class="layout">
 
-  <!-- Hero -->
-  <section class="hero" id="about">
-    <div class="hero-photo" data-aos="fade-right" data-aos-duration="800">
-      <img src="images/wtx_mori_2.jpg" alt="Tianxin Wei">
+  <!-- Sidebar profile card (sticky on desktop) -->
+  <aside class="sidebar">
+    <img class="side-photo" src="images/wtx_mori_2.jpg" alt="Tianxin Wei">
+    <h1>Tianxin Wei</h1>
+    <div class="side-title">
+      AI Research Scientist<br>@ <a href="https://ai.meta.com/">Meta AI</a>
     </div>
-    <div class="hero-info" data-aos="fade-left" data-aos-duration="800" data-aos-delay="100">
-      <h1>Tianxin Wei</h1>
-      <div class="subtitle">
-        AI Research Scientist at <a href="https://ai.meta.com/">Meta AI</a><br>
-        Ph.D. at
-        <a href="https://ischool.illinois.edu/">University of Illinois Urbana-Champaign</a><br>
-        B.S. from <a href="https://en.ustc.edu.cn/">USTC</a>, School of the Gifted Young
+    <div class="side-edu">
+      Ph.D. <a href="https://ischool.illinois.edu/">UIUC</a> &middot; B.S. <a href="https://en.ustc.edu.cn/">USTC</a>
+    </div>
+    <div class="side-links">
+      <a href="https://weitianxin.github.io/files/CV_wtx.pdf"><i class="fas fa-file-alt"></i> CV</a>
+      <a href="mailto:twei10@illinois.edu"><i class="fas fa-envelope"></i> Email</a>
+      <a href="https://scholar.google.com/citations?user=_LU2-kMAAAAJ&hl=en"><i class="fas fa-graduation-cap"></i> Scholar</a>
+      <a href="https://github.com/weitianxin"><i class="fab fa-github"></i> GitHub</a>
+      <a href="https://x.com/wei_tianxin"><i class="fab fa-x-twitter"></i> Twitter</a>
+      <a href="https://www.linkedin.com/in/tianxin-wei-7063a2180/"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+    </div>
+    <a href="javascript:void(0)" id="wechatBtn" class="wechat-btn"><i class="fab fa-weixin"></i> WeChat</a>
+    <div class="job-seeking">
+      Open to collaborations and job opportunities. Feel free to reach out!
+    </div>
+  </aside>
+
+  <main class="main">
+
+  <!-- About -->
+  <section id="about">
+    <h2 class="section-title"><span class="section-icon"><i class="fas fa-user"></i></span>About<span class="section-sub">// research focus</span></h2>
+    <p class="thesis">I build LLM agents that <em>improve themselves</em>.</p>
+    <p class="about-bio">My research focuses on adaptive and personalized <strong>LLM agents</strong>, with an emphasis on self-improving systems, long-horizon agent post-training, and continual learning. Currently, I focus on <strong>recursive self-improvement (RSI)</strong> and <strong>agent post-training</strong>.</p>
+    <div class="ri-grid">
+      <div class="ri-card">
+        <div class="ri-head"><span class="tile-icon"><i class="fas fa-user-gear"></i></span><h3>Personalized AI Agents</h3></div>
+        <div class="ri-tags"><span>user modeling</span><span>personalization</span><span>generative recommendation</span></div>
       </div>
-      <p class="hero-bio">
-My research focuses on adaptive and personalized <strong>LLM agents</strong>, with an emphasis on self-improving systems, long-horizon agent post-training, and continual learning.
-      </p>
-      <div class="hero-links">
-        <a href="https://weitianxin.github.io/files/CV_wtx.pdf"><i class="fas fa-file-alt"></i> CV</a>
-        <a href="mailto:twei10@illinois.edu"><i class="fas fa-envelope"></i> Email</a>
-        <a href="https://scholar.google.com/citations?user=_LU2-kMAAAAJ&hl=zh-CN"><i class="fas fa-graduation-cap"></i> Scholar</a>
-        <a href="https://github.com/weitianxin"><i class="fab fa-github"></i> GitHub</a>
-        <a href="https://twitter.com/wei_tianxin"><i class="fab fa-twitter"></i> Twitter</a>
-        <a href="https://www.linkedin.com/in/tianxin-wei-7063a2180/"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+      <div class="ri-card">
+        <div class="ri-head"><span class="tile-icon"><i class="fas fa-brain"></i></span><h3>Long-horizon Memory &amp; Reasoning</h3></div>
+        <div class="ri-tags"><span>long-term memory</span><span>long-horizon reasoning</span><span>instruction following</span></div>
       </div>
-      <div class="job-seeking">
-        Actively seeking full-time opportunities.
+      <div class="ri-card ri-now">
+        <div class="ri-head"><span class="tile-icon"><i class="fas fa-arrows-rotate"></i></span><h3>Self-Improving Agents</h3><span class="ri-badge">current focus</span></div>
+        <div class="ri-tags"><span>continual learning</span><span>agent post-training</span><span>self-evolving systems</span></div>
+      </div>
+      <div class="ri-card">
+        <div class="ri-head"><span class="tile-icon"><i class="fas fa-flask"></i></span><h3>Applications</h3></div>
+        <div class="ri-tags"><span>scientific discovery</span><span>open-world AI systems</span></div>
       </div>
     </div>
   </section>
-
-  <!-- Research Interests -->
-<div class="research-interests" data-aos="fade-up" data-aos-duration="600">
-  <ul>
-    <li><strong>Personalized AI Agents</strong>: user modeling, personalization, generative recommendation</li>
-    <li><strong>Long-horizon Memory & Reasoning</strong>: long-term memory, long-horizon reasoning, instruction following</li>
-    <li><strong>Self-Improving Agents</strong>: continual learning, agent post-training, self-evolving systems</li>
-    <li><strong>Applications</strong>: scientific discovery, open-world AI systems</li>
-  </ul>
-</div>
 
   <!-- Research Overview -->
   <!-- <div data-aos="fade-up" data-aos-duration="600" style="padding: 32px 0 0;">
@@ -943,19 +1484,19 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
 
   <!-- Education -->
   <section id="education" data-aos="fade-up" data-aos-duration="600">
-    <h2 class="section-title">Education</h2>
+    <h2 class="section-title"><span class="section-icon"><i class="fas fa-graduation-cap"></i></span>Education<span class="section-sub">// where I studied</span></h2>
 
     <div class="timeline">
-      <div class="timeline-item" data-aos="fade-up" data-aos-delay="0">
+      <div class="timeline-item">
         <div class="timeline-logo"><img src="images/uiuc.png" alt="UIUC"></div>
         <div class="timeline-content">
           <h3>University of Illinois Urbana-Champaign</h3>
-          <div class="timeline-date">Ph.D. &middot; 2021 ~ 2026 (expected)</div>
+          <div class="timeline-date">Ph.D. &middot; 2021 ~ Dec. 2026</div>
           <div class="timeline-detail">Advisor: <a href="https://www.hejingrui.org/">Prof. Jingrui He</a></div>
         </div>
       </div>
 
-      <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+      <div class="timeline-item">
         <div class="timeline-logo"><img src="images/ustc.png" alt="USTC"></div>
         <div class="timeline-content">
           <h3>University of Science and Technology of China</h3>
@@ -968,11 +1509,11 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
 
   <!-- Experience -->
   <section id="experience" data-aos="fade-up" data-aos-duration="600">
-    <h2 class="section-title">Work Experience</h2>
+    <h2 class="section-title"><span class="section-icon"><i class="fas fa-briefcase"></i></span>Work Experience<span class="section-sub">// where I've worked</span></h2>
 
     <div class="timeline">
-      <div class="timeline-item" data-aos="fade-up" data-aos-delay="0">
-        <div class="timeline-logo"><img src="images/DeepMind_new_logo.svg.png" alt="Google DeepMind" style="max-width:110px; max-height:110px;"></div>
+      <div class="timeline-item">
+        <div class="timeline-logo"><img src="images/deepmind_icon.png" alt="Google DeepMind"></div>
         <div class="timeline-content">
           <h3>Google DeepMind GenAI</h3>
           <div class="timeline-date">May ~ Oct 2025 &middot; Mountain View, CA & Urbana, IL</div>
@@ -980,8 +1521,8 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
         </div>
       </div>
 
-      <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
-        <div class="timeline-logo"><img src="images/Meta-Logo.png" alt="Meta"></div>
+      <div class="timeline-item">
+        <div class="timeline-logo"><img src="images/meta_icon.png" alt="Meta"></div>
         <div class="timeline-content">
           <h3>Meta Ranking AI</h3>
           <div class="timeline-date">Jan ~ May 2025 &middot; Remote</div>
@@ -989,8 +1530,8 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
         </div>
       </div>
 
-      <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
-        <div class="timeline-logo"><img src="images/amazon.png" alt="Amazon"></div>
+      <div class="timeline-item">
+        <div class="timeline-logo"><i class="fab fa-amazon" aria-label="Amazon"></i></div>
         <div class="timeline-content">
           <h3>Amazon</h3>
           <div class="timeline-date">2023 ~ 2026 &middot; Palo Alto, CA & Urbana, IL</div>
@@ -1009,23 +1550,23 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
 
   <!-- News -->
   <section id="news" data-aos="fade-up" data-aos-duration="600">
-    <h2 class="section-title">News</h2>
-    <div class="news-container">
+    <h2 class="section-title"><span class="section-icon"><i class="fas fa-bullhorn"></i></span>News<span class="section-sub">// recent updates</span></h2>
+    <div class="news-container" id="newsList">
       <div class="news-item">
         <div class="news-date">Aug 2026</div>
-        <div class="news-text">Seven papers about agent harness and RSI accepted by <strong>EMNLP 2026</strong>.</div>
+        <div class="news-text"><span class="new-tag">NEW</span>Seven papers about agent harness and RSI accepted by <strong>EMNLP 2026</strong>.</div>
       </div>
       <div class="news-item">
         <div class="news-date">Jul-Sep 2026</div>
-        <div class="news-text">Three papers accepted by <strong>TMLR</strong>.</div>
+        <div class="news-text"><span class="new-tag">NEW</span>Three papers accepted by <strong>TMLR</strong>.</div>
       </div>
       <div class="news-item">
         <div class="news-date">July 2026</div>
-        <div class="news-text">Four papers about efficient and collaborative LLMs and Agents accepted by <strong>COLM 2026</strong>.</div>
+        <div class="news-text"><span class="new-tag">NEW</span>Four papers about efficient and collaborative LLMs and Agents accepted by <strong>COLM 2026</strong>.</div>
       </div>
       <div class="news-item">
         <div class="news-date">July 2026</div>
-        <div class="news-text">One paper about generative recommender systems accepted by <strong>RecSys 2026</strong>.</div>
+        <div class="news-text"><span class="new-tag">NEW</span>One paper about generative recommender systems accepted by <strong>RecSys 2026</strong>.</div>
       </div>
       <div class="news-item">
         <div class="news-date">May 2026</div>
@@ -1037,7 +1578,7 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
       </div>
       <div class="news-item">
         <div class="news-date">Feb 2026</div>
-        <div class="news-text"><a href="TBD">MC-Search</a> selected for <strong style="color:#c53030;">Oral presentation (Top 1%)</strong> at <strong>ICLR 2026</strong>.</div>
+        <div class="news-text"><a href="https://arxiv.org/abs/2603.00873">MC-Search</a> selected for <strong style="color:#c53030;">Oral presentation (Top 1%)</strong> at <strong>ICLR 2026</strong>.</div>
       </div>
       <div class="news-item">
         <div class="news-date">Jan 2026</div>
@@ -1053,39 +1594,39 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
       </div>
       <div class="news-item">
         <div class="news-date">Jan 2026</div>
-        <div class="news-text">Two papers accepted @ TMLR.</div>
+        <div class="news-text">Two papers accepted by TMLR.</div>
       </div>
       <div class="news-item">
         <div class="news-date">Jan 2026</div>
-        <div class="news-text">One paper accepted @ EACL.</div>
+        <div class="news-text">One paper accepted by EACL.</div>
       </div>
       <div class="news-item">
         <div class="news-date">Dec 2025</div>
-        <div class="news-text">One paper accepted @ npj Artificial Intelligence.</div>
+        <div class="news-text">One paper accepted by npj Artificial Intelligence.</div>
       </div>
       <div class="news-item">
         <div class="news-date">Nov 2025</div>
-        <div class="news-text">One paper accepted @ AAAI 2026.</div>
+        <div class="news-text">One paper accepted by AAAI 2026.</div>
       </div>
       <div class="news-item">
         <div class="news-date">Aug 2025</div>
-        <div class="news-text">One research and two workshop papers accepted @ NeurIPS 2025.</div>
+        <div class="news-text">One research and two workshop papers accepted by NeurIPS 2025.</div>
       </div>
       <div class="news-item">
         <div class="news-date">Aug 2025</div>
-        <div class="news-text">One paper accepted @ EMNLP 2025.</div>
+        <div class="news-text">One paper accepted by EMNLP 2025.</div>
       </div>
       <div class="news-item">
         <div class="news-date">Aug 2025</div>
-        <div class="news-text">One paper accepted @ CIKM 2025.</div>
+        <div class="news-text">One paper accepted by CIKM 2025.</div>
       </div>
       <div class="news-item">
         <div class="news-date">Jun 2025</div>
-        <div class="news-text">One paper accepted @ ICCV 2025.</div>
+        <div class="news-text">One paper accepted by ICCV 2025.</div>
       </div>
       <div class="news-item">
         <div class="news-date">May 2025</div>
-        <div class="news-text">One paper accepted @ ACL 2025. Two papers accepted @ ICML 2025. One paper accepted @ UAI 2025.</div>
+        <div class="news-text">One paper accepted by ACL 2025. Two papers accepted by ICML 2025. One paper accepted by UAI 2025.</div>
       </div>
       <div class="news-item">
         <div class="news-date">Apr 2025</div>
@@ -1093,39 +1634,39 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
       </div>
       <div class="news-item">
         <div class="news-date">Dec 2024</div>
-        <div class="news-text">Recognized as <strong>Outstanding Reviewer</strong> @ KDD 2025.</div>
+        <div class="news-text">Recognized as <strong>Outstanding Reviewer</strong> at KDD 2025.</div>
       </div>
       <div class="news-item">
         <div class="news-date">Nov 2024</div>
-        <div class="news-text">Two (co-)first-author papers accepted @ KDD 2025.</div>
+        <div class="news-text">Two (co-)first-author papers accepted by KDD 2025.</div>
       </div>
       <div class="news-item">
         <div class="news-date">May 2024</div>
-        <div class="news-text">One paper accepted @ KDD 2024. Two papers accepted @ ICML 2024.</div>
+        <div class="news-text">One paper accepted by KDD 2024. Two papers accepted by ICML 2024.</div>
       </div>
       <div class="news-item">
         <div class="news-date">Jan 2024</div>
-        <div class="news-text"><a href="https://arxiv.org/abs/2311.09134">RIPOR</a> accepted @ WWW 2024. <a href="https://openreview.net/forum?id=khAE1sTMdX">UniMP</a> accepted @ ICLR 2024.</div>
+        <div class="news-text"><a href="https://arxiv.org/abs/2311.09134">RIPOR</a> accepted by WWW 2024. <a href="https://openreview.net/forum?id=khAE1sTMdX">UniMP</a> accepted by ICLR 2024.</div>
       </div>
       <div class="news-item">
         <div class="news-date">Dec 2023</div>
-        <div class="news-text">One paper accepted @ AAAI 2024.</div>
+        <div class="news-text">One paper accepted by AAAI 2024.</div>
       </div>
       <div class="news-item">
         <div class="news-date">Sep 2023</div>
-        <div class="news-text">Two papers accepted @ NeurIPS 2023. NeurIPS 2023 Scholar Award.</div>
+        <div class="news-text">Two papers accepted by NeurIPS 2023. NeurIPS 2023 Scholar Award.</div>
       </div>
       <div class="news-item">
         <div class="news-date">Apr 2023</div>
-        <div class="news-text"><a href="https://weitianxin.github.io/files/mlp fusion.pdf">MLP Fusion</a> accepted @ ICML 2023. ICML 2023 Grant Award.</div>
+        <div class="news-text"><a href="https://weitianxin.github.io/files/mlp%20fusion.pdf">MLP Fusion</a> accepted by ICML 2023. ICML 2023 Grant Award.</div>
       </div>
       <div class="news-item">
         <div class="news-date">Oct 2022</div>
-        <div class="news-text"><a href="https://arxiv.org/abs/2210.03801">HyperGCL</a> accepted @ NeurIPS 2022. NeurIPS 2022 Scholar Award.</div>
+        <div class="news-text"><a href="https://arxiv.org/abs/2210.03801">HyperGCL</a> accepted by NeurIPS 2022. NeurIPS 2022 Scholar Award.</div>
       </div>
       <div class="news-item">
         <div class="news-date">May 2022</div>
-        <div class="news-text"><a href="https://arxiv.org/abs/2206.04789">CLOVER</a> accepted @ KDD 2022.</div>
+        <div class="news-text"><a href="https://arxiv.org/abs/2206.04789">CLOVER</a> accepted by KDD 2022.</div>
       </div>
       <div class="news-item">
         <div class="news-date">Jul 2021</div>
@@ -1133,159 +1674,96 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
       </div>
       <div class="news-item">
         <div class="news-date">May 2021</div>
-        <div class="news-text"><a href="https://arxiv.org/abs/2010.15363">MACR</a> accepted @ KDD 2021.</div>
+        <div class="news-text"><a href="https://arxiv.org/abs/2010.15363">MACR</a> accepted by KDD 2021.</div>
       </div>
       <div class="news-item">
         <div class="news-date">Apr 2021</div>
-        <div class="news-text"><a href="https://arxiv.org/abs/2105.06067">PDA</a> accepted @ SIGIR 2021.</div>
+        <div class="news-text"><a href="https://arxiv.org/abs/2105.06067">PDA</a> accepted by SIGIR 2021.</div>
       </div>
     </div>
+    <button class="show-more-btn" id="newsToggle" type="button"></button>
   </section>
 
   <!-- Publications -->
   <section id="publications" data-aos="fade-up" data-aos-duration="600">
-    <h2 class="section-title">Publications</h2>
+    <h2 class="section-title"><span class="section-icon"><i class="fas fa-book-open"></i></span>Publications<span class="section-sub">// what I've written</span></h2>
     <p class="pub-note">* equal contribution &nbsp; ^ mentorship</p>
 
     <div class="pub-filter" id="pubFilter">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="agent">Agent</button>
-      <button class="filter-btn" data-filter="llm">LLM</button>
-      <button class="filter-btn" data-filter="personalization">Personalization</button>
-      <button class="filter-btn" data-filter="multimodal">Multimodal</button>
-      <button class="filter-btn" data-filter="robustness">Robustness</button>
-      <button class="filter-btn" data-filter="efficiency">Efficiency</button>
-      <button class="filter-btn" data-filter="retrieval">Retrieval</button>
-      <button class="filter-btn" data-filter="survey">Survey</button>
-      <button class="filter-btn" data-filter="test-time">Test-time</button>
-      <button class="filter-btn" data-filter="bias">Bias</button>
-      <button class="filter-btn" data-filter="safety">Safety</button>
-      <button class="filter-btn" data-filter="diffusion">Diffusion</button>
-      <button class="filter-btn" data-filter="fairness">Fairness</button>
-      <button class="filter-btn" data-filter="multi-agent">Multi-Agent</button>
-      <button class="filter-btn" data-filter="application">Application</button>
-      <button class="filter-btn" data-filter="transferability">Transferability</button>
+      <button class="filter-btn active" data-filter="all"><i class="fas fa-layer-group"></i><span class="filter-label">All</span></button>
+      <button class="filter-btn" data-filter="first-author"><i class="fas fa-pen-nib"></i><span class="filter-label">First-author</span></button>
+      <button class="filter-btn" data-filter="agents"><i class="fas fa-robot"></i><span class="filter-label">LLM Agents</span></button>
+      <button class="filter-btn" data-filter="self-evolving"><i class="fas fa-arrows-spin"></i><span class="filter-label">Self-Evolving Agents</span></button>
+      <button class="filter-btn" data-filter="memory"><i class="fas fa-brain"></i><span class="filter-label">Agent Memory</span></button>
+      <button class="filter-btn" data-filter="harness"><i class="fas fa-toolbox"></i><span class="filter-label">Agent Harness</span></button>
+      <button class="filter-btn" data-filter="post-training"><i class="fas fa-dumbbell"></i><span class="filter-label">RL &amp; Post-training</span></button>
+      <button class="filter-btn" data-filter="reasoning"><i class="fas fa-diagram-project"></i><span class="filter-label">Reasoning</span></button>
+      <button class="filter-btn" data-filter="test-time"><i class="fas fa-hourglass-half"></i><span class="filter-label">Test-time Scaling</span></button>
+      <button class="filter-btn" data-filter="search-rag"><i class="fas fa-magnifying-glass"></i><span class="filter-label">Agentic Search &amp; RAG</span></button>
+      <button class="filter-btn" data-filter="mllm"><i class="fas fa-photo-film"></i><span class="filter-label">Multimodal LLMs</span></button>
+      <button class="filter-btn" data-filter="genrec"><i class="fas fa-user-gear"></i><span class="filter-label">Personalized AI</span></button>
+      <button class="filter-btn" data-filter="efficient"><i class="fas fa-bolt"></i><span class="filter-label">Efficient LLMs</span></button>
+      <button class="filter-btn" data-filter="trustworthy"><i class="fas fa-shield-halved"></i><span class="filter-label">Safety &amp; Trustworthy AI</span></button>
+      <button class="filter-btn" data-filter="science"><i class="fas fa-flask"></i><span class="filter-label">AI for Science</span></button>
     </div>
 
     <ul class="pub-list" id="pubList">
 
-      <li class="pub-item" data-tags="agent personalization">
-        <a href="https://arxiv.org/abs/2511.20857" class="pub-title">Evo-Memory: Benchmarking LLM Agent Test-time Learning with Self-Evolving Memory</a>
-        <div class="pub-venue"><em>arXiv 2025</em></div>
-        <div class="pub-authors"><span class="me">Tianxin Wei</span>, Noveen Sachdeva, Benjamin Coleman, Zhankui He, Yuarchen Bei, Xuying Ning, Mengting Ai, Yunzhe Li, Jingrui He, Ed H. Chi, Chi Wang, Shuo Chen, Fernando Pereira, Wang-Cheng Kang, Derek Zhiyuan Cheng</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> LLM agents that autonomously build and refine memory from experience at test time.</div>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2511.20857" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
-        </div>
-        <div class="pub-tags"><span class="tag tag-agent">Agent</span><span class="tag tag-personalization">Personalization</span></div>
-      </li>
-
-      <li class="pub-item" data-tags="agent llm">
-        <a href="https://arxiv.org/abs/2605.18747" class="pub-title">Code as Agent Harness</a>
-        <div class="pub-venue"><em>Preprint</em></div>
-        <div class="pub-authors">Xuying Ning*, Katherine Tieu*, Dongqi Fu*, <span class="me">Tianxin Wei*</span>, Zihao Li*, Yuanchen Bei*, etc.</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Treats executable code as a harness for agent deployment, evaluation, and improvement.</div>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2605.18747" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="https://code-as-harness.github.io/code-as-harness-webpage/" class="pub-link"><i class="fas fa-project-diagram"></i> Project</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
-        </div>
-        <div class="pub-tags"><span class="tag tag-agent">Agent</span><span class="tag tag-llm">LLM</span></div>
-      </li>
-
-      <li class="pub-item" data-tags="agent llm">
-        <a href="TBD" class="pub-title">Adaptive Auto-Harness: Sustained Self-Improvement for Agentic System Deployment on Open-Ended Task Streams</a>
-        <div class="pub-venue"><em>Preprint</em></div>
-        <div class="pub-authors">Zewen Liu, Zhan Shi, Yisi Sang, Bing He, Minhua Lin, <span class="me">Tianxin Wei</span>, Dakuo Wang, Benoit Dumoulin, Wei Jin, Hanqing Lu</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Sustained self-improvement for agentic systems deployed on open-ended task streams.</div>
-        <div class="pub-links">
-          <a href="TBD" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
-        </div>
-        <div class="pub-tags"><span class="tag tag-agent">Agent</span><span class="tag tag-llm">LLM</span></div>
-      </li>
-
-      <li class="pub-item" data-tags="llm personalization retrieval">
-        <a href="https://arxiv.org/abs/2605.07129" class="pub-title">RRCM: Ranking-Driven Retrieval over Collaborative and Meta Memories for LLM Recommendation</a>
-        <div class="pub-venue"><em>Preprint</em></div>
-        <div class="pub-authors">Shijun Li, Wooseong Yang, Yu Wang, <span class="me">Tianxin Wei</span>, Joydeep Ghosh</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Ranking-driven retrieval over collaborative and metadata memories for LLM recommendation.</div>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2605.07129" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
-        </div>
-        <div class="pub-tags"><span class="tag tag-llm">LLM</span><span class="tag tag-personalization">Personalization</span><span class="tag tag-retrieval">Retrieval</span></div>
-      </li>
-
-      <li class="pub-item" data-tags="llm multi-agent application">
-        <a href="https://arxiv.org/abs/2604.27351" class="pub-title">Heterogeneous Scientific Foundation Model Collaboration</a>
-        <div class="pub-venue"><em>Preprint</em></div>
-        <div class="pub-authors">Zihao Li, Jiaru Zou, Feihao Fang, Xuying Ning, Mengting Ai, <span class="me">Tianxin Wei</span>, Sirui Chen, Xiyuan Yang, Jingrui He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Heterogeneous agent collaboration between language models and specialized scientific foundation models.</div>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2604.27351" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
-        </div>
-        <div class="pub-tags"><span class="tag tag-llm">LLM</span><span class="tag tag-multi-agent">Multi-Agent</span><span class="tag tag-application">Application</span></div>
-      </li>
-
       <li class="pub-section-header">Conference</li>
 
-      <li class="pub-item" data-tags="agent llm">
-        <a href="TBD" class="pub-title">Evo-Harness: Context-to-Harness Skill Compilation for Self-Evolving Agents</a>
+      <li class="pub-item first-author" data-tags="agents self-evolving harness">
+        <a href="https://arxiv.org/abs/2608.15071" class="pub-title">Evo-Harness: Context-to-Harness Skill Compilation for Self-Evolving Agents</a>
         <div class="pub-venue"><em>EMNLP 2026 Main</em></div>
         <div class="pub-authors"><span class="me">Tianxin Wei</span>, Zhan Shi, Minhua Lin, Bing He, Zewen Liu, Yisi Sang, Yuanchen Bei, Xuying Ning, Jiaru Zou, Ting-Wei Li, Xiao Lin, Yanjun Zhao, Chi Wang, Benoit Dumoulin, Dakuo Wang, Jingrui He, Hanqing Lu</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Compiles contextual experience into reusable harness skills for self-evolving agents.</div>
+        <div class="pub-insight">Compiles contextual experience into reusable harness skills for self-evolving agents.</div>
         <div class="pub-links">
-          <a href="TBD" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://arxiv.org/abs/2608.15071" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
+          <a href="https://github.com/A-EVO-Lab/a-evolve/tree/release/evo-harness" class="pub-link"><i class="fab fa-github"></i> Code</a>
         </div>
         <div class="pub-tags"><span class="tag tag-agent">Agent</span><span class="tag tag-llm">LLM</span></div>
       </li>
 
-      <li class="pub-item" data-tags="agent llm retrieval">
-        <a href="TBD" class="pub-title">ReContext: Recursive Evidence Replay as LLM Harness for Long-Context Reasoning</a>
+      <li class="pub-item first-author" data-tags="agents memory harness reasoning search-rag">
+        <a href="https://arxiv.org/abs/2607.02509" class="pub-title">ReContext: Recursive Evidence Replay as LLM Harness for Long-Context Reasoning</a>
         <div class="pub-venue"><em>EMNLP 2026 Findings</em></div>
         <div class="pub-authors">Yanjun Zhao*, Ruizhong Qiu*, <span class="me">Tianxin Wei*</span>, Yuanchen Bei, Zhining Liu, Lingjie Chen, Ismini Lourentzou, Hanghang Tong, Jingrui He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Recursively replays evidence to build an LLM harness for long-context reasoning.</div>
+        <div class="pub-insight">Recursively replays evidence to build an LLM harness for long-context reasoning.</div>
         <div class="pub-links">
-          <a href="TBD" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://arxiv.org/abs/2607.02509" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
+          <a href="https://github.com/Yanjun-Zhao/ReContext" class="pub-link"><i class="fab fa-github"></i> Code</a>
         </div>
         <div class="pub-tags"><span class="tag tag-agent">Agent</span><span class="tag tag-llm">LLM</span><span class="tag tag-retrieval">Retrieval</span></div>
       </li>
 
-      <li class="pub-item" data-tags="agent llm">
-        <a href="TBD" class="pub-title">Harness Updating Is Not Harness Benefit: Disentangling Evolution Capabilities in Self-Evolving LLM Agents</a>
+      <li class="pub-item" data-tags="agents self-evolving harness">
+        <a href="https://arxiv.org/abs/2605.30621" class="pub-title">Harness Updating Is Not Harness Benefit: Disentangling Evolution Capabilities in Self-Evolving LLM Agents</a>
         <div class="pub-venue"><em>EMNLP 2026 Main</em></div>
         <div class="pub-authors">Minhua Lin, Juncheng Wu, Zijun Wang, Zhan Shi, Yisi Sang, Bing He, Zewen Liu, <span class="me">Tianxin Wei</span>, Zongyu Wu, Zhiwei Zhang, Dakuo Wang, Xiang Zhang, Benoit Dumoulin, Cihang Xie, Yuyin Zhou</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Separates harness updates from true harness benefit in self-evolving LLM agents.</div>
+        <div class="pub-insight">Separates harness updates from true harness benefit in self-evolving LLM agents.</div>
         <div class="pub-links">
-          <a href="TBD" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://arxiv.org/abs/2605.30621" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
+          <a href="https://github.com/A-EVO-Lab/a-evolve/tree/release/harness-evolution" class="pub-link"><i class="fab fa-github"></i> Code</a>
         </div>
         <div class="pub-tags"><span class="tag tag-agent">Agent</span><span class="tag tag-llm">LLM</span></div>
       </li>
 
 
-      <li class="pub-item" data-tags="llm efficiency multi-agent">
-        <a href="TBD" class="pub-title">Inference Scaling of LLM Ensembling: Bridging Token Spaces with Token Translation</a>
+      <li class="pub-item first-author" data-tags="test-time efficient">
+        <a href="https://zhichenz98.github.io/assets/pdf/2026/26tot.pdf" class="pub-title">Inference Scaling of LLM Ensembling: Bridging Token Spaces with Token Translation</a>
         <div class="pub-venue"><em>COLM 2026</em></div>
         <div class="pub-authors"><span class="me">Tianxin Wei</span>, Zhichen Zeng, Ruizhong Qiu, Zhining Liu, Xuying Ning, etc.</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Efficiently ensembles heterogeneous LLMs by translating predictions across their different token spaces.</div>
+        <div class="pub-insight">Efficiently ensembles heterogeneous LLMs by translating predictions across their different token spaces.</div>
         <div class="pub-links">
-          <a href="TBD" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://zhichenz98.github.io/assets/pdf/2026/26tot.pdf" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
         </div>
         <div class="pub-tags"><span class="tag tag-llm">LLM</span><span class="tag tag-efficiency">Efficiency</span><span class="tag tag-multi-agent">Multi-Agent</span></div>
       </li>
 
-      <li class="pub-item" data-tags="llm personalization">
+      <li class="pub-item first-author" data-tags="genrec">
         <a href="https://www.arxiv.org/abs/2511.22707" class="pub-title">CoFiRec: Coarse-to-Fine Tokenization for Generative Recommendation</a>
         <div class="pub-venue"><em>RecSys 2026</em></div>
         <div class="pub-authors"><span class="me">Tianxin Wei*</span>, Xuying Ning*, Xuxing Chen, Ruizhong Qiu, Yupeng Hou, Yan Xie, Shuang Yang, Zhigang Hua, Jingrui He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Hierarchical tokenization bridging semantics and collaboration for generative recommendation.</div>
+        <div class="pub-insight">Hierarchical tokenization bridging semantics and collaboration for generative recommendation.</div>
         <div class="pub-links">
           <a href="https://www.arxiv.org/abs/2511.22707" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
           <a href="https://github.com/YennNing/CoFiRec" class="pub-link"><i class="fab fa-github"></i> Code</a>
@@ -1293,71 +1771,69 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
         <div class="pub-tags"><span class="tag tag-llm">LLM</span><span class="tag tag-personalization">Personalization</span></div>
       </li>
 
-      <li class="pub-item" data-tags="llm efficiency">
+      <li class="pub-item" data-tags="efficient">
         <a href="https://arxiv.org/abs/2509.14230" class="pub-title">Beyond Heuristics: A New Paradigm for Large Language Models Structured Pruning</a>
         <div class="pub-venue"><em>COLM 2026</em></div>
         <div class="pub-authors">Mengting Ai, <span class="me">Tianxin Wei</span>, Sirui Chen, Jingrui He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Introduces a principled paradigm for structured LLM pruning beyond manually designed heuristics.</div>
+        <div class="pub-insight">Introduces a principled paradigm for structured LLM pruning beyond manually designed heuristics.</div>
         <div class="pub-links">
-          <a href="TBD" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://arxiv.org/abs/2509.14230" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
+          <a href="https://github.com/iDEA-iSAIL-Lab-UIUC/NIRVANA" class="pub-link"><i class="fab fa-github"></i> Code</a>
         </div>
         <div class="pub-tags"><span class="tag tag-llm">LLM</span><span class="tag tag-efficiency">Efficiency</span></div>
       </li>
 
-      <li class="pub-item" data-tags="llm efficiency">
+      <li class="pub-item" data-tags="self-evolving post-training">
         <a href="https://arxiv.org/abs/2604.26170" class="pub-title">EvoSelect: Data-Efficient LLM Evolution for Targeted Task Adaptation</a>
         <div class="pub-venue"><em>COLM 2026</em></div>
         <div class="pub-authors">Ting-Wei Li, Sirui Chen, Jiaru Zou, Yingbing Huang, <span class="me">Tianxin Wei</span>, Jingrui He, Hanghang Tong</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Dynamically selects high-value training data for data-efficient LLM evolution toward targeted tasks.</div>
+        <div class="pub-insight">Dynamically selects high-value training data for data-efficient LLM evolution toward targeted tasks.</div>
         <div class="pub-links">
-          <a href="TBD" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://arxiv.org/abs/2604.26170" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
         </div>
         <div class="pub-tags"><span class="tag tag-llm">LLM</span><span class="tag tag-efficiency">Efficiency</span></div>
       </li>
 
-      <li class="pub-item" data-tags="llm efficiency">
+      <li class="pub-item" data-tags="post-training efficient">
         <a href="https://arxiv.org/abs/2603.10160" class="pub-title">Reinforcement Routing for Mixtures of LoRAs in Parameter-Efficient LLM Finetuning</a>
         <div class="pub-venue"><em>COLM 2026</em></div>
         <div class="pub-authors">Ruizhong Qiu, Hanqing Zeng, Yinglong Xia, Yiwen Meng, Ren Chen, Jiarui Feng, Dongqi Fu, Qifan Wang, Jiayi Liu, Jun Xiao, Xiangjun Fan, Benyu Zhang, Hong Li, Zhining Liu, Hyunsik Yoo, Zhichen Zeng, <span class="me">Tianxin Wei</span>, Hanghang Tong</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Uses reinforcement learning to optimize LoRA routing for parameter-efficient LLM finetuning.</div>
+        <div class="pub-insight">Uses reinforcement learning to optimize LoRA routing for parameter-efficient LLM finetuning.</div>
         <div class="pub-links">
-          <a href="TBD" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://arxiv.org/abs/2603.10160" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
         </div>
         <div class="pub-tags"><span class="tag tag-llm">LLM</span><span class="tag tag-efficiency">Efficiency</span></div>
       </li>
 
-      <li class="pub-item" data-tags="llm efficiency multi-agent">
+      <li class="pub-item first-author" data-tags="test-time efficient">
         <a href="https://arxiv.org/abs/2601.06022" class="pub-title">AdaFuse: Adaptive Ensemble Decoding with Test-Time Scaling for LLMs</a>
         <div class="pub-venue"><em>ACL 2026 Main</em></div>
         <div class="pub-authors">Chengming Cui*, <span class="me">Tianxin Wei*^</span>, Ziyi Chen, Ruizhong Qiu, Zhichen Zeng, Zhining Liu, Xuying Ning, Duo Zhou, Jingrui He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Fuse multiple LLM outputs adaptively at decode time via test-time scaling.</div>
+        <div class="pub-insight">Fuse multiple LLM outputs adaptively at decode time via test-time scaling.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2601.06022" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://github.com/CCM0111/AdaFuse" class="pub-link"><i class="fab fa-github"></i> Code</a>
         </div>
         <div class="pub-tags"><span class="tag tag-llm">LLM</span><span class="tag tag-efficiency">Efficiency</span><span class="tag tag-multi-agent">Multi-Agent</span></div>
       </li>
 
-      <li class="pub-item" data-tags="agent multimodal">
-        <a href="TBD" class="pub-title">PaperMind: Benchmarking Agentic Reasoning and Critique over Scientific Papers in Multimodal LLMs</a>
+      <li class="pub-item first-author" data-tags="agents reasoning mllm science">
+        <a href="https://arxiv.org/abs/2604.21304" class="pub-title">PaperMind: Benchmarking Agentic Reasoning and Critique over Scientific Papers in Multimodal LLMs</a>
         <div class="pub-venue"><em>ACL 2026 Findings</em></div>
         <div class="pub-authors">Yanjun Zhao*, <span class="me">Tianxin Wei*^</span>, Jiaru Zou, Xuying Ning, Yuanchen Bei, Lingjie Chen, Simmi Rana, Wendy H. Yang, Hanghang Tong, Jingrui He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Benchmark for evaluating multimodal LLM reasoning and critique over scientific papers.</div>
+        <div class="pub-insight">Benchmark for evaluating multimodal LLM reasoning and critique over scientific papers.</div>
         <div class="pub-links">
-          <a href="TBD" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://arxiv.org/abs/2604.21304" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
+          <a href="https://github.com/Yanjun-Zhao/PaperMind" class="pub-link"><i class="fab fa-github"></i> Code</a>
         </div>
         <div class="pub-tags"><span class="tag tag-agent">Agent</span><span class="tag tag-multimodal">Multimodal</span></div>
       </li>
 
-      <li class="pub-item" data-tags="agent multimodal personalization">
+      <li class="pub-item" data-tags="agents memory mllm">
         <a href="https://arxiv.org/abs/2601.03515" class="pub-title">Mem-Gallery: Benchmarking Multimodal Long-Term Conversational Memory for MLLM Agents</a>
         <div class="pub-venue"><em>ACL 2026 Main</em></div>
         <div class="pub-authors">Yuanchen Bei, <span class="me">Tianxin Wei^</span>, Xuying Ning, Yanjun Zhao, Zhining Liu, Xiao Lin, Yada Zhu, Hendrik Hamann, Jingrui He, Hanghang Tong</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Benchmark exposing MLLM agents' failure in long-term multimodal conversational memory.</div>
+        <div class="pub-insight">Benchmark exposing MLLM agents' failure in long-term multimodal conversational memory.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2601.03515" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
           <a href="https://github.com/YuanchenBei/Mem-Gallery" class="pub-link"><i class="fab fa-github"></i> Code</a>
@@ -1365,35 +1841,35 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
         <div class="pub-tags"><span class="tag tag-agent">Agent</span><span class="tag tag-multimodal">Multimodal</span><span class="tag tag-personalization">Personalization</span></div>
       </li>
 
-      <li class="pub-item" data-tags="agent multimodal robustness">
+      <li class="pub-item first-author" data-tags="agents reasoning search-rag mllm">
         <a href="https://arxiv.org/abs/2603.00873" class="pub-title">MC-Search: Evaluating and Enhancing Multimodal Agentic Search with Structured Long Reasoning Chains</a>
         <div class="pub-venue"><em>ICLR 2026</em> <span class="oral">Oral (Top 1%)</span>. Prelim version at NeurIPS 2025 Workshop.</div>
         <div class="pub-authors">Xuying Ning*, Dongqi Fu*, <span class="me">Tianxin Wei*</span>, Mengting Ai, Jiaru Zou, Ting-Wei Li, Hanghang Tong, Yada Zhu, Hendrik Hamann, Jingrui He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Structured long reasoning chains for multimodal agentic search.</div>
+        <div class="pub-insight">Structured long reasoning chains for multimodal agentic search.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2603.00873" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://github.com/YennNing/MC-Search" class="pub-link"><i class="fab fa-github"></i> Code</a>
         </div>
         <div class="pub-tags"><span class="tag tag-agent">Agent</span><span class="tag tag-multimodal">Multimodal</span><span class="tag tag-robustness">Robustness</span></div>
       </li>
 
-      <li class="pub-item" data-tags="multimodal robustness">
+      <li class="pub-item" data-tags="reasoning mllm trustworthy">
         <a href="https://arxiv.org/abs/2510.17771" class="pub-title">Seeing but Not Believing: Probing the Disconnect Between Visual Attention and Answer Correctness in VLMs</a>
         <div class="pub-venue"><em>ICLR 2026</em></div>
         <div class="pub-authors">Zhining Liu, Ziyi Chen, Hui Liu, Chen Luo, Xianfeng Tang, Suhang Wang, Joy Zeng, Zhenwei Dai, Zhan Shi, <span class="me">Tianxin Wei</span>, Benoit Dumoulin, Hanghang Tong</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Correct visual attention does not guarantee correct VLM reasoning.</div>
+        <div class="pub-insight">Correct visual attention does not guarantee correct VLM reasoning.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2510.17771" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://github.com/ZhiningLiu1998/VEA" class="pub-link"><i class="fab fa-github"></i> Code</a>
         </div>
         <div class="pub-tags"><span class="tag tag-multimodal">Multimodal</span><span class="tag tag-robustness">Robustness</span></div>
       </li>
 
-      <li class="pub-item" data-tags="llm multi-agent">
+      <li class="pub-item" data-tags="test-time trustworthy">
         <a href="https://arxiv.org/abs/2510.13855" class="pub-title">Harnessing Consistency for Robust Test-Time LLM Ensemble</a>
         <div class="pub-venue"><em>EACL 2026 Findings</em></div>
         <div class="pub-authors">Zhichen Zeng, Qi Yu, Xiao Lin, Ruizhong Qiu, Xuying Ning, <span class="me">Tianxin Wei</span>, Yuchen Yan, Jingrui He, Hanghang Tong</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Consistency-driven test-time LLM ensemble for robust multi-model agreement.</div>
+        <div class="pub-insight">Consistency-driven test-time LLM ensemble for robust multi-model agreement.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2510.13855" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
           <a href="https://github.com/zhichenz98/CoRE-EACL26" class="pub-link"><i class="fab fa-github"></i> Code</a>
@@ -1401,11 +1877,11 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
         <div class="pub-tags"><span class="tag tag-llm">LLM</span><span class="tag tag-multi-agent">Multi-Agent</span></div>
       </li>
 
-      <li class="pub-item" data-tags="multimodal test-time personalization robustness">
+      <li class="pub-item" data-tags="test-time mllm">
         <a href="https://arxiv.org/abs/2511.10481" class="pub-title">Panda: Test-Time Adaptation with Negative Data Augmentation</a>
         <div class="pub-venue"><em>AAAI 2026</em></div>
         <div class="pub-authors">Ruxi Deng, Wenxuan Bao, <span class="me">Tianxin Wei</span>, Jingrui He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Negative data augmentation at test time for robust domain adaptation.</div>
+        <div class="pub-insight">Negative data augmentation at test time for robust domain adaptation.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2511.10481" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
           <a href="https://github.com/ruxideng/Panda" class="pub-link"><i class="fab fa-github"></i> Code</a>
@@ -1413,11 +1889,11 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
         <div class="pub-tags"><span class="tag tag-multimodal">Multimodal</span><span class="tag tag-test-time">Test-time</span><span class="tag tag-personalization">Personalization</span><span class="tag tag-robustness">Robustness</span></div>
       </li>
 
-      <li class="pub-item" data-tags="robustness">
+      <li class="pub-item" data-tags="trustworthy">
         <a href="https://arxiv.org/abs/2505.17451" class="pub-title">CLIMB: Class-imbalanced Learning Benchmark on Tabular Data</a>
         <div class="pub-venue"><em>NeurIPS 2025</em></div>
         <div class="pub-authors">Zhining Liu, Zihao Li, Ze Yang, <span class="me">Tianxin Wei</span>, Jian Kang, Yada Zhu, Hendrik Hamann, Jingrui He, Hanghang Tong</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Unified benchmark for class-imbalanced tabular learning.</div>
+        <div class="pub-insight">Unified benchmark for class-imbalanced tabular learning.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2505.17451" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
           <a href="https://github.com/ZhiningLiu1998/imbalanced-ensemble" class="pub-link"><i class="fab fa-github"></i> Code</a>
@@ -1425,11 +1901,11 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
         <div class="pub-tags"><span class="tag tag-robustness">Robustness</span></div>
       </li>
 
-      <li class="pub-item" data-tags="multimodal test-time personalization robustness">
+      <li class="pub-item" data-tags="test-time mllm">
         <a href="https://arxiv.org/abs/2507.21494" class="pub-title">Latte: Collaborative Test-Time Adaptation of Vision-Language Models in Federated Learning</a>
         <div class="pub-venue"><em>ICCV 2025</em></div>
         <div class="pub-authors">Wenxuan Bao, Ruxi Deng, Ruizhong Qiu, <span class="me">Tianxin Wei</span>, Hanghang Tong, Jingrui He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Collaborative test-time VLM adaptation across federated clients without sharing data.</div>
+        <div class="pub-insight">Collaborative test-time VLM adaptation across federated clients without sharing data.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2507.21494" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
           <a href="https://github.com/baowenxuan/Latte" class="pub-link"><i class="fab fa-github"></i> Code</a>
@@ -1437,131 +1913,128 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
         <div class="pub-tags"><span class="tag tag-multimodal">Multimodal</span><span class="tag tag-test-time">Test-time</span><span class="tag tag-personalization">Personalization</span><span class="tag tag-robustness">Robustness</span></div>
       </li>
 
-      <li class="pub-item" data-tags="llm">
+      <li class="pub-item" data-tags="post-training">
         <a href="https://aclanthology.org/2025.findings-emnlp.407" class="pub-title">Learning to Instruct: Fine-Tuning a Task-Aware Instruction Optimizer for Black-Box LLMs</a>
         <div class="pub-venue"><em>EMNLP 2025 Findings</em></div>
         <div class="pub-authors">Yunzhe Qi, Jinjin Tian, Tianci Liu, Ruirui Li, <span class="me">Tianxin Wei</span>, Hui Liu, Xianfeng Tang, Monica Xiao Cheng, Jingrui He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Auto-rewrite prompts for black-box LLMs via a learned instruction optimizer.</div>
+        <div class="pub-insight">Auto-rewrite prompts for black-box LLMs via a learned instruction optimizer.</div>
         <div class="pub-links">
           <a href="https://aclanthology.org/2025.findings-emnlp.407" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
         </div>
         <div class="pub-tags"><span class="tag tag-llm">LLM</span></div>
       </li>
 
-      <li class="pub-item" data-tags="llm retrieval">
+      <li class="pub-item" data-tags="reasoning search-rag">
         <a href="https://arxiv.org/abs/2502.08767" class="pub-title">SelfElicit: Your Language Model Secretly Knows Where is the Relevant Evidence</a>
         <div class="pub-venue"><em>ACL 2025 Main</em></div>
         <div class="pub-authors">Zhining Liu, Rana Ali Amjad, Ravinarayana Adkathimar, <span class="me">Tianxin Wei</span>, Hanghang Tong</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> LLMs implicitly know where evidence is; self-eliciting beats external retrievers.</div>
+        <div class="pub-insight">LLMs implicitly know where evidence is; self-eliciting beats external retrievers.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2502.08767" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://github.com/ZhiningLiu1998/SelfElicit" class="pub-link"><i class="fab fa-github"></i> Code</a>
         </div>
         <div class="pub-tags"><span class="tag tag-llm">LLM</span><span class="tag tag-retrieval">Retrieval</span></div>
       </li>
 
-      <li class="pub-item" data-tags="personalization robustness">
+      <li class="pub-item" data-tags="genrec">
         <a href="https://arxiv.org/abs/2405.20710" class="pub-title">i&sup2;VAE: Interest Information Augmentation with Variational Regularizers for Cross-Domain Sequential Recommendation</a>
         <div class="pub-venue"><em>UAI 2025</em></div>
         <div class="pub-authors">Xuying Ning, Wujiang Xu, <span class="me">Tianxin Wei</span>, Xiaolei Liu</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Variational interest augmentation for cross-domain sequential recommendation.</div>
+        <div class="pub-insight">Variational interest augmentation for cross-domain sequential recommendation.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2405.20710" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://github.com/YennNing/I2VAE" class="pub-link"><i class="fab fa-github"></i> Code</a>
         </div>
         <div class="pub-tags"><span class="tag tag-personalization">Personalization</span><span class="tag tag-robustness">Robustness</span></div>
       </li>
 
-      <li class="pub-item" data-tags="llm multimodal">
+      <li class="pub-item" data-tags="mllm">
         <a href="https://openreview.net/forum?id=FB2e8PV6qg" class="pub-title">Graph4MM: Weaving Multimodal Learning with Structural Information</a>
         <div class="pub-venue"><em>ICML 2025</em></div>
         <div class="pub-authors">Xuying Ning, Dongqi Fu, <span class="me">Tianxin Wei</span>, Wujiang Xu, Jingrui He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Graph structure as inductive bias for richer multimodal representations.</div>
+        <div class="pub-insight">Graph structure as inductive bias for richer multimodal representations.</div>
         <div class="pub-links">
           <a href="https://openreview.net/forum?id=FB2e8PV6qg" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://github.com/YennNing/Graph4MM" class="pub-link"><i class="fab fa-github"></i> Code</a>
         </div>
         <div class="pub-tags"><span class="tag tag-llm">LLM</span><span class="tag tag-multimodal">Multimodal</span></div>
       </li>
 
-      <li class="pub-item" data-tags="application efficiency">
+      <li class="pub-item" data-tags="">
         <a href="https://arxiv.org/abs/2505.18442" class="pub-title">Breaking Silos: Adaptive Model Fusion Unlocks Better Time Series Forecasting</a>
         <div class="pub-venue"><em>ICML 2025</em></div>
         <div class="pub-authors">Zhining Liu, Ze Yang, Xiao Lin, Ruizhong Qiu, <span class="me">Tianxin Wei</span>, Yada Zhu, Hendrik Hamann, Jingrui He, Hanghang Tong</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Adaptive fusion of heterogeneous time series forecasters breaks model silos.</div>
+        <div class="pub-insight">Adaptive fusion of heterogeneous time series forecasters breaks model silos.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2505.18442" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://github.com/ZhiningLiu1998/TimeFuse" class="pub-link"><i class="fab fa-github"></i> Code</a>
         </div>
         <div class="pub-tags"><span class="tag tag-application">Application</span><span class="tag tag-efficiency">Efficiency</span></div>
       </li>
 
-      <li class="pub-item" data-tags="robustness">
-        <a href="TBD" class="pub-title">Connecting Domains and Contrasting Samples: A Ladder for Domain Generalization</a>
+      <li class="pub-item first-author" data-tags="trustworthy">
+        <a href="https://arxiv.org/abs/2510.16704" class="pub-title">Connecting Domains and Contrasting Samples: A Ladder for Domain Generalization</a>
         <div class="pub-venue"><em>KDD 2025</em> (Full Research, AR: 19%)</div>
         <div class="pub-authors"><span class="me">Tianxin Wei*</span>, Yifan Chen*, Wenxuan Bao, Jingrui He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Progressive domain connection via contrastive alignment for domain generalization.</div>
+        <div class="pub-insight">Progressive domain connection via contrastive alignment for domain generalization.</div>
         <div class="pub-links">
-          <a href="TBD" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://arxiv.org/abs/2510.16704" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
         </div>
         <div class="pub-tags"><span class="tag tag-robustness">Robustness</span></div>
       </li>
 
-      <li class="pub-item" data-tags="llm efficiency">
+      <li class="pub-item first-author" data-tags="post-training efficient">
         <a href="https://arxiv.org/abs/2307.08941" class="pub-title">MLP Fusion: Towards Efficient Fine-tuning of Dense and Mixture-of-Experts Language Models</a>
         <div class="pub-venue"><em>v1 accepted to ICML 2023. Submitted to IEEE for possible publication.</em></div>
         <div class="pub-authors">Mengting Ai*, <span class="me">Tianxin Wei*</span>, Yifan Chen*, Zeming Guo, Jingrui He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Lightweight MLP fusion for parameter-efficient fine-tuning of dense and MoE LLMs.</div>
+        <div class="pub-insight">Lightweight MLP fusion for parameter-efficient fine-tuning of dense and MoE LLMs.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2307.08941" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://github.com/weitianxin/MLP_Fusion" class="pub-link"><i class="fab fa-github"></i> Code</a>
         </div>
         <div class="pub-tags"><span class="tag tag-llm">LLM</span><span class="tag tag-efficiency">Efficiency</span></div>
       </li>
 
-      <li class="pub-item" data-tags="llm efficiency">
-        <a href="TBD" class="pub-title">ResMoE: Space-efficient Compression of Mixture of Experts LLMs via Residual Restoration</a>
+      <li class="pub-item first-author" data-tags="efficient">
+        <a href="https://arxiv.org/abs/2503.06881" class="pub-title">ResMoE: Space-efficient Compression of Mixture of Experts LLMs via Residual Restoration</a>
         <div class="pub-venue"><em>KDD 2025</em> (Full Research, AR: 19%)</div>
         <div class="pub-authors">Mengting Ai*, <span class="me">Tianxin Wei*^</span>, Yifan Chen*, Zhichen Zeng, Ritchie Zhao, Girish Varatkar, Bita Darvish Rouhani, Xianfeng Tang, Hanghang Tong, Jingrui He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Residual restoration compresses MoE LLMs while preserving expert specialization.</div>
+        <div class="pub-insight">Residual restoration compresses MoE LLMs while preserving expert specialization.</div>
         <div class="pub-links">
-          <a href="TBD" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://arxiv.org/abs/2503.06881" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
+          <a href="https://github.com/iDEA-iSAIL-Lab-UIUC/ResMoE" class="pub-link"><i class="fab fa-github"></i> Code</a>
         </div>
         <div class="pub-tags"><span class="tag tag-llm">LLM</span><span class="tag tag-efficiency">Efficiency</span></div>
       </li>
 
-      <li class="pub-item" data-tags="efficiency">
-        <a href="https://arxiv.org/abs/2201.13395" class="pub-title">Meta Clustering of Neural Bandits</a>
+      <li class="pub-item" data-tags="">
+        <a href="https://arxiv.org/abs/2408.05586" class="pub-title">Meta Clustering of Neural Bandits</a>
         <div class="pub-venue"><em>KDD 2024</em> (Full Research, AR: 20%)</div>
         <div class="pub-authors">Yikun Ban, Yunzhe Qi, <span class="me">Tianxin Wei</span>, Lihui Liu, Jingrui He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Meta-learning discovers bandit arm clusters for efficient shared exploration.</div>
+        <div class="pub-insight">Meta-learning discovers bandit arm clusters for efficient shared exploration.</div>
         <div class="pub-links">
-          <a href="https://arxiv.org/abs/2201.13395" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://arxiv.org/abs/2408.05586" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
         </div>
         <div class="pub-tags"><span class="tag tag-efficiency">Efficiency</span></div>
       </li>
 
-      <li class="pub-item" data-tags="robustness">
-        <a href="TBD" class="pub-title">Graph Mixup on Approximate Gromov-Wasserstein Geodesics</a>
+      <li class="pub-item" data-tags="trustworthy">
+        <a href="https://proceedings.mlr.press/v235/zeng24e.html" class="pub-title">Graph Mixup on Approximate Gromov-Wasserstein Geodesics</a>
         <div class="pub-venue"><em>ICML 2024</em> (Full Research, AR: 27.5%)</div>
         <div class="pub-authors">Zhichen Zeng, Ruizhong Qiu, Zhe Xu, Zhining Liu, Yuchen Yan, <span class="me">Tianxin Wei</span>, Lei Ying, Jingrui He, Hanghang Tong</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Graph mixup along Gromov-Wasserstein geodesics for topology-aware augmentation.</div>
+        <div class="pub-insight">Graph mixup along Gromov-Wasserstein geodesics for topology-aware augmentation.</div>
         <div class="pub-links">
-          <a href="TBD" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://proceedings.mlr.press/v235/zeng24e.html" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
+          <a href="https://github.com/zhichenz98/GeoMix-ICML24" class="pub-link"><i class="fab fa-github"></i> Code</a>
         </div>
         <div class="pub-tags"><span class="tag tag-robustness">Robustness</span></div>
       </li>
 
-      <li class="pub-item" data-tags="llm retrieval">
+      <li class="pub-item" data-tags="search-rag genrec">
         <a href="https://arxiv.org/pdf/2310.07815v1.pdf" class="pub-title">Language Models as Semantic Indexers</a>
         <div class="pub-venue"><em>ICML 2024</em> (Full Research, AR: 27.5%)</div>
         <div class="pub-authors">Bowen Jin, Hansi Zeng, Guoyin Wang, Xiusi Chen, <span class="me">Tianxin Wei</span>, Ruirui Li, Zhengyang Wang, Zheng Li, Yang Li, Hanqing Lu, Suhang Wang, Jiawei Han, Xianfeng Tang</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Language models as end-to-end semantic indexers replacing traditional retrieval.</div>
+        <div class="pub-insight">Language models as end-to-end semantic indexers replacing traditional retrieval.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/pdf/2310.07815v1.pdf" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
           <a href="https://github.com/petergriffinjin/lmindexer" class="pub-link"><i class="fab fa-github"></i> Code</a>
@@ -1569,11 +2042,11 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
         <div class="pub-tags"><span class="tag tag-llm">LLM</span><span class="tag tag-retrieval">Retrieval</span></div>
       </li>
 
-      <li class="pub-item" data-tags="llm multimodal personalization">
+      <li class="pub-item first-author" data-tags="mllm genrec">
         <a href="https://openreview.net/pdf?id=khAE1sTMdX" class="pub-title">Towards Unified Multi-Modal Personalization: Large Vision-Language Models for Generative Recommendation and Beyond</a>
         <div class="pub-venue"><em>ICLR 2024</em> (Full Research, AR: 31%)</div>
         <div class="pub-authors"><span class="me">Tianxin Wei</span>, Bowen Jin, Ruirui Li, Hansi Zeng, Zhengyang Wang, Jianhui Sun, Qingyu Yin, Hanqing Lu, Suhang Wang, Jingrui He, Xianfeng Tang</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> One vision-language model for unified multi-modal generative recommendation.</div>
+        <div class="pub-insight">One vision-language model for unified multi-modal generative recommendation.</div>
         <div class="pub-links">
           <a href="https://openreview.net/pdf?id=khAE1sTMdX" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
           <a href="https://github.com/weitianxin/UniMP" class="pub-link"><i class="fab fa-github"></i> Code</a>
@@ -1581,11 +2054,11 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
         <div class="pub-tags"><span class="tag tag-llm">LLM</span><span class="tag tag-multimodal">Multimodal</span><span class="tag tag-personalization">Personalization</span></div>
       </li>
 
-      <li class="pub-item" data-tags="llm retrieval">
+      <li class="pub-item" data-tags="search-rag">
         <a href="https://arxiv.org/pdf/2311.09134.pdf" class="pub-title">Scalable and Effective Generative Information Retrieval</a>
         <div class="pub-venue"><em>WWW 2024</em> <span class="oral">(Oral)</span> (Full Research, AR: 20.2%)</div>
         <div class="pub-authors">Hansi Zeng, Chen Luo, Bowen Jin, Sheikh Muhammad Sarwar, <span class="me">Tianxin Wei</span>, Hamed Zamani</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Scalable generative retrieval via residual-quantized prefix language modeling.</div>
+        <div class="pub-insight">Scalable generative retrieval via residual-quantized prefix language modeling.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/pdf/2311.09134.pdf" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
           <a href="https://github.com/hansizeng/ripor" class="pub-link"><i class="fab fa-github"></i> Code</a>
@@ -1593,23 +2066,22 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
         <div class="pub-tags"><span class="tag tag-llm">LLM</span><span class="tag tag-retrieval">Retrieval</span></div>
       </li>
 
-      <li class="pub-item" data-tags="robustness personalization">
-        <a href="TBD" class="pub-title">TAU: Trajectory Data Augmentation with Uncertainty for Next POI Recommendation</a>
+      <li class="pub-item" data-tags="genrec">
+        <a href="https://ojs.aaai.org/index.php/AAAI/article/view/30265" class="pub-title">TAU: Trajectory Data Augmentation with Uncertainty for Next POI Recommendation</a>
         <div class="pub-venue"><em>AAAI 2024</em> (Full Research, AR: 24%)</div>
         <div class="pub-authors">Zhuang Zhuang, <span class="me">Tianxin Wei^</span>, Lingbo Liu, Heng Qi, Yanming Shen, Baocai Yin</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Uncertainty-aware trajectory augmentation for next POI recommendation.</div>
+        <div class="pub-insight">Uncertainty-aware trajectory augmentation for next POI recommendation.</div>
         <div class="pub-links">
-          <a href="TBD" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://ojs.aaai.org/index.php/AAAI/article/view/30265" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
         </div>
         <div class="pub-tags"><span class="tag tag-robustness">Robustness</span><span class="tag tag-personalization">Personalization</span></div>
       </li>
 
-      <li class="pub-item" data-tags="efficiency">
+      <li class="pub-item" data-tags="">
         <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/c9e6ac15e689e06139d7b39e1667b165-Abstract-Conference.html" class="pub-title">Meta-Learning with Neural Bandit Scheduler</a>
         <div class="pub-venue"><em>NeurIPS 2023</em> (Full Research, AR: 26.1%)</div>
         <div class="pub-authors">Yunzhe Qi, Yikun Ban, <span class="me">Tianxin Wei</span>, Jiaru Zou, Huaxiu Yao, Jingrui He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Neural bandit scheduling for adaptive task allocation in meta-learning.</div>
+        <div class="pub-insight">Neural bandit scheduling for adaptive task allocation in meta-learning.</div>
         <div class="pub-links">
           <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/c9e6ac15e689e06139d7b39e1667b165-Abstract-Conference.html" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
           <a href="https://github.com/yunzhe0306/bandit_task_scheduler" class="pub-link"><i class="fab fa-github"></i> Code</a>
@@ -1617,11 +2089,11 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
         <div class="pub-tags"><span class="tag tag-efficiency">Efficiency</span></div>
       </li>
 
-      <li class="pub-item" data-tags="robustness test-time personalization">
+      <li class="pub-item first-author" data-tags="test-time genrec">
         <a href="https://arxiv.org/abs/2310.18816" class="pub-title">Adaptive Test-Time Personalization for Federated Learning</a>
         <div class="pub-venue"><em>NeurIPS 2023</em> (Full Research, AR: 26.1%)</div>
         <div class="pub-authors">Wenxuan Bao*, <span class="me">Tianxin Wei*</span>, Haohan Wang, Jingrui He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Test-time personalization bridging global federated models to local distributions.</div>
+        <div class="pub-insight">Test-time personalization bridging global federated models to local distributions.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2310.18816" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
           <a href="https://github.com/baowenxuan/ATP" class="pub-link"><i class="fab fa-github"></i> Code</a>
@@ -1629,11 +2101,11 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
         <div class="pub-tags"><span class="tag tag-robustness">Robustness</span><span class="tag tag-test-time">Test-time</span><span class="tag tag-personalization">Personalization</span></div>
       </li>
 
-      <li class="pub-item" data-tags="llm efficiency">
+      <li class="pub-item first-author" data-tags="post-training efficient">
         <a href="https://arxiv.org/abs/2307.08941v2" class="pub-title">NTK-approximating MLP Fusion for Efficient Language Model Fine-tuning</a>
         <div class="pub-venue"><em>ICML 2023</em> (Full Research, AR: 27.9%)</div>
         <div class="pub-authors"><span class="me">Tianxin Wei*^</span>, Zeming Guo*, Yifan Chen*, Jingrui He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> NTK-principled MLP fusion for theoretically grounded efficient LLM fine-tuning.</div>
+        <div class="pub-insight">NTK-principled MLP fusion for theoretically grounded efficient LLM fine-tuning.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2307.08941v2" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
           <a href="https://github.com/weitianxin/mlp_fusion" class="pub-link"><i class="fab fa-github"></i> Code</a>
@@ -1641,11 +2113,11 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
         <div class="pub-tags"><span class="tag tag-llm">LLM</span><span class="tag tag-efficiency">Efficiency</span></div>
       </li>
 
-      <li class="pub-item" data-tags="robustness">
+      <li class="pub-item first-author" data-tags="trustworthy">
         <a href="https://arxiv.org/abs/2210.03801" class="pub-title">Augmentations in Hypergraph Contrastive Learning: Fabricated and Generative</a>
         <div class="pub-venue"><em>NeurIPS 2022</em> (Full Research, AR: 25.6%)</div>
         <div class="pub-authors"><span class="me">Tianxin Wei*</span>, Yuning You*, Tianlong Chen, Yang Shen, Jingrui He, Zhangyang Wang</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Fabricated and generative augmentations for hypergraph contrastive learning.</div>
+        <div class="pub-insight">Fabricated and generative augmentations for hypergraph contrastive learning.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2210.03801" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
           <a href="https://github.com/weitianxin/HyperGCL" class="pub-link"><i class="fab fa-github"></i> Code</a>
@@ -1654,11 +2126,11 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
         <div class="pub-tags"><span class="tag tag-robustness">Robustness</span></div>
       </li>
 
-      <li class="pub-item" data-tags="fairness personalization">
+      <li class="pub-item first-author" data-tags="genrec trustworthy">
         <a href="https://arxiv.org/abs/2206.04789" class="pub-title">Comprehensive Fair Meta-learned Recommender System</a>
         <div class="pub-venue"><em>KDD 2022</em> (Full Research, AR: 15.0%)</div>
         <div class="pub-authors"><span class="me">Tianxin Wei</span>, Jingrui He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Meta-learned recommendation with built-in fairness across user demographics.</div>
+        <div class="pub-insight">Meta-learned recommendation with built-in fairness across user demographics.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2206.04789" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
           <a href="https://github.com/weitianxin/MACR" class="pub-link"><i class="fab fa-github"></i> Code</a>
@@ -1666,11 +2138,11 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
         <div class="pub-tags"><span class="tag tag-fairness">Fairness</span><span class="tag tag-personalization">Personalization</span></div>
       </li>
 
-      <li class="pub-item" data-tags="bias personalization">
+      <li class="pub-item first-author" data-tags="genrec trustworthy">
         <a href="https://arxiv.org/abs/2010.15363" class="pub-title">Model-Agnostic Counterfactual Reasoning for Eliminating Popularity Bias in Recommender System</a>
         <div class="pub-venue"><em>KDD 2021</em> (Full Research, AR: 15.4%)</div>
         <div class="pub-authors"><span class="me">Tianxin Wei</span>, Fuli Feng, Jiawei Chen, Ziwei Wu, Jinfeng Yi, Xiangnan He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Counterfactual reasoning removes popularity bias from any recommender.</div>
+        <div class="pub-insight">Counterfactual reasoning removes popularity bias from any recommender.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2010.15363" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
           <a href="https://github.com/weitianxin/MACR" class="pub-link"><i class="fab fa-github"></i> Code</a>
@@ -1678,11 +2150,11 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
         <div class="pub-tags"><span class="tag tag-bias">Bias</span><span class="tag tag-personalization">Personalization</span></div>
       </li>
 
-      <li class="pub-item" data-tags="bias personalization">
+      <li class="pub-item" data-tags="genrec trustworthy">
         <a href="https://arxiv.org/abs/2105.06067" class="pub-title">Causal Intervention for Leveraging Popularity Bias in Recommendation</a>
         <div class="pub-venue"><em>SIGIR 2021</em> <span class="best-paper">Best Paper Honorable Mention (1 out of All)</span> (Full Research, AR: 21%)</div>
         <div class="pub-authors">Yang Zhang, Fuli Feng, Xiangnan He, <span class="me">Tianxin Wei</span>, Chonggang Song, Guohui Ling, Yongdong Zhang</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Causal intervention that leverages popularity signals while suppressing recommendation bias.</div>
+        <div class="pub-insight">Causal intervention that leverages popularity signals while suppressing recommendation bias.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2105.06067" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
           <a href="https://github.com/zyang1580/PDA" class="pub-link"><i class="fab fa-github"></i> Code</a>
@@ -1690,11 +2162,11 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
         <div class="pub-tags"><span class="tag tag-bias">Bias</span><span class="tag tag-personalization">Personalization</span></div>
       </li>
 
-      <li class="pub-item" data-tags="transferability personalization">
+      <li class="pub-item first-author" data-tags="genrec">
         <a href="https://weitianxin.github.io/files/ICDM_2020_MetaCF.pdf" class="pub-title">Fast Adaptation for Cold-start Collaborative Filtering with Meta-learning</a>
         <div class="pub-venue"><em>ICDM 2020</em> (Full Research, AR: 9.8%)</div>
         <div class="pub-authors"><span class="me">Tianxin Wei</span>, Ziwei Wu, Ruirui Li, Ziniu Hu, Fuli Feng, Xiangnan He, Yizhou Sun, Wei Wang</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Meta-learning for rapid cold-start adaptation from few user interactions.</div>
+        <div class="pub-insight">Meta-learning for rapid cold-start adaptation from few user interactions.</div>
         <div class="pub-links">
           <a href="https://weitianxin.github.io/files/ICDM_2020_MetaCF.pdf" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
           <a href="https://drive.google.com/file/d/1_UaPcCQLaEEWUCsMTRIgsvtWqorqsnUm/view?usp=sharing" class="pub-link"><i class="fab fa-github"></i> Code</a>
@@ -1702,22 +2174,22 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
         <div class="pub-tags"><span class="tag tag-transferability">Transferability</span><span class="tag tag-personalization">Personalization</span></div>
       </li>
 
-      <li class="pub-item" data-tags="multimodal">
+      <li class="pub-item first-author" data-tags="post-training mllm">
         <a href="https://www.springerprofessional.de/en/unpaired-multimodal-neural-machine-translation-via-reinforcement/19040758" class="pub-title">Unpaired Multimodal Neural Machine Translation via Reinforcement Learning</a>
         <div class="pub-venue"><em>DASFAA 2021</em> (Full Research, AR: 20%)</div>
         <div class="pub-authors">Yijun Wang*, <span class="me">Tianxin Wei*</span>, Qi Liu, Enhong Chen</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> RL-based alignment of unpaired images and text for multimodal translation.</div>
+        <div class="pub-insight">RL-based alignment of unpaired images and text for multimodal translation.</div>
         <div class="pub-links">
           <a href="https://www.springerprofessional.de/en/unpaired-multimodal-neural-machine-translation-via-reinforcement/19040758" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
         </div>
         <div class="pub-tags"><span class="tag tag-multimodal">Multimodal</span></div>
       </li>
 
-      <li class="pub-item" data-tags="application">
+      <li class="pub-item first-author" data-tags="">
         <a href="https://weitianxin.github.io/files/AAAI21_ARStock.pdf" class="pub-title">AR-Stock: Deep Augmented Relational Stock Prediction</a>
         <div class="pub-venue"><em>AAAI 2021 Workshop on Knowledge Discovery from Unstructured Data</em> (Oral)</div>
         <div class="pub-authors"><span class="me">Tianxin Wei</span>, Yuning You, Tianlong Chen</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Augmented relational graph learning capturing inter-stock market dynamics.</div>
+        <div class="pub-insight">Augmented relational graph learning capturing inter-stock market dynamics.</div>
         <div class="pub-links">
           <a href="https://weitianxin.github.io/files/AAAI21_ARStock.pdf" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
           <a href="https://github.com/weitianxin/FiAI_AR-Stock" class="pub-link"><i class="fab fa-github"></i> Code</a>
@@ -1731,96 +2203,159 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
 
       <li class="pub-section-header">Journal</li>
 
-        <li class="pub-item" data-tags="agent survey">
+        <li class="pub-item first-author" data-tags="agents reasoning">
         <a href="https://arxiv.org/abs/2601.12538" class="pub-title">Agentic Reasoning for Large Language Models: A Survey</a>
         <div class="pub-venue"><em>TMLR</em></div>
         <div class="pub-authors"><span class="me">Tianxin Wei*</span>, Ting-Wei Li*, Zhining Liu*, etc.</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Unified taxonomy of how LLM agents plan, use tools, and reflect to reason.</div>
+        <div class="pub-insight">Unified taxonomy of how LLM agents plan, use tools, and reflect to reason.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2601.12538" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
           <a href="https://github.com/weitianxin/Awesome-Agentic-Reasoning" class="pub-link"><i class="fas fa-project-diagram"></i> Project</a>
           <a href="https://huggingface.co/papers/2601.12538" class="pub-link"><i class="fas fa-face-smile"></i> Huggingface</a>
+          <a href="https://github.com/weitianxin/Awesome-Agentic-Reasoning" class="pub-link"><i class="fab fa-github"></i> Code</a>
         </div>
         <div class="pub-tags"><span class="tag tag-agent">Agent</span><span class="tag tag-survey">Survey</span></div>
       </li>
 
-      <li class="pub-item" data-tags="agent survey personalization">
+      <li class="pub-item" data-tags="agents memory">
         <a href="https://arxiv.org/pdf/2602.06052" class="pub-title">Rethinking Memory Mechanisms of Foundation Agents in the Second Half: A Survey</a>
         <div class="pub-venue"><em>TMLR</em></div>
         <div class="pub-authors">Joint work across 27 institutions.</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Comprehensive categorization of agent memory mechanisms and key design gaps.</div>
+        <div class="pub-insight">Comprehensive categorization of agent memory mechanisms and key design gaps.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/pdf/2602.06052" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
           <a href="https://github.com/AgentMemoryWorld/Awesome-Agent-Memory" class="pub-link"><i class="fas fa-project-diagram"></i> Project</a>
+          <a href="https://github.com/AgentMemoryWorld/Awesome-Agent-Memory" class="pub-link"><i class="fab fa-github"></i> Code</a>
         </div>
         <div class="pub-tags"><span class="tag tag-agent">Agent</span><span class="tag tag-survey">Survey</span><span class="tag tag-personalization">Personalization</span></div>
       </li>
 
-      <li class="pub-item" data-tags="diffusion robustness">
-        <a href="TBD" class="pub-title">DiffKGW: Stealthy and Robust Diffusion Model Watermarking</a>
+      <li class="pub-item first-author" data-tags="trustworthy">
+        <a href="https://openreview.net/forum?id=OXi9vcIOgD" class="pub-title">DiffKGW: Stealthy and Robust Diffusion Model Watermarking</a>
         <div class="pub-venue"><em>TMLR</em></div>
         <div class="pub-authors"><span class="me">Tianxin Wei</span>, Ruizhong Qiu, Yifan Chen, Yunzhe Qi, Jiacheng Lin, Wenxuan Bao, Wenju Xu, Sreyashi Nag, Ruirui Li, Hanqing Lu, Zhengyang Wang, Chen Luo, Hui Liu, Suhang Wang, Jingrui He, Qi He, Xianfeng Tang</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Stealthy robust watermarking for diffusion models via generation time intervention analogous to LLMs.</div>
+        <div class="pub-insight">Stealthy robust watermarking for diffusion models via generation time intervention analogous to LLMs.</div>
         <div class="pub-links">
-          <a href="TBD" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://openreview.net/forum?id=OXi9vcIOgD" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
         </div>
         <div class="pub-tags"><span class="tag tag-diffusion">Diffusion</span><span class="tag tag-robustness">Robustness</span></div>
       </li>
 
-      <li class="pub-item" data-tags="robustness">
+      <li class="pub-item" data-tags="trustworthy">
         <a href="https://arxiv.org/abs/2505.12709" class="pub-title">Pave Your Own Path: Graph Gradual Domain Adaptation on Fused Gromov-Wasserstein Geodesics</a>
         <div class="pub-venue"><em>TMLR</em></div>
         <div class="pub-authors">Zhichen Zeng, Ruizhong Qiu, Wenxuan Bao, <span class="me">Tianxin Wei</span>, Xiao Lin, Yuchen Yan, Tarek F. Abdelzaher, Jiawei Han, Hanghang Tong</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Gradual graph domain adaptation along fused Gromov-Wasserstein geodesics.</div>
+        <div class="pub-insight">Gradual graph domain adaptation along fused Gromov-Wasserstein geodesics.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2505.12709" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://github.com/zhichenz98/Gadget-TMLR" class="pub-link"><i class="fab fa-github"></i> Code</a>
         </div>
         <div class="pub-tags"><span class="tag tag-robustness">Robustness</span></div>
       </li>
 
-      <li class="pub-item" data-tags="survey application">
+      <li class="pub-item" data-tags="science">
         <a href="https://arxiv.org/abs/2507.17731" class="pub-title">Flow Matching Meets Biology and Life Science: A Survey</a>
         <div class="pub-venue"><em>npj Artificial Intelligence</em></div>
         <div class="pub-authors">Zihao Li, Zhichen Zeng, Xiao Lin, Feihao Fang, Yanru Qu, Zhe Xu, Zhining Liu, Xuying Ning, <span class="me">Tianxin Wei</span>, Ge Liu, Hanghang Tong, Jingrui He</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Survey connecting flow matching to molecular and biological modeling.</div>
+        <div class="pub-insight">Survey connecting flow matching to molecular and biological modeling.</div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2507.17731" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
-          <a href="TBD" class="pub-link"><i class="fab fa-github"></i> Code</a>
+          <a href="https://github.com/Violet24K/Awesome-Flow-Matching-Meets-Biology" class="pub-link"><i class="fab fa-github"></i> Code</a>
         </div>
         <div class="pub-tags"><span class="tag tag-survey">Survey</span><span class="tag tag-application">Application</span></div>
       </li>
 
-      <li class="pub-item" data-tags="survey">
+      <li class="pub-item" data-tags="">
         <a href="http://sites.computer.org/debull/A23june/p80.pdf" class="pub-title">Graph Contrastive Learning: An Odyssey towards Generalizable, Scalable and Principled Representation Learning on Graphs</a>
         <div class="pub-venue"><em>IEEE Data Engineering Bulletin</em></div>
         <div class="pub-authors">Yan Han, Yuning You, Wenqing Zheng, Scott Hoang, <span class="me">Tianxin Wei</span>, Majdi Hassan, Tianlong Chen, Ying Ding, Yang Shen, Zhangyang Wang</div>
-        <div class="pub-insight"><strong>Key Insight:</strong> Roadmap from augmentation design to principled graph contrastive learning.</div>
+        <div class="pub-insight">Roadmap from augmentation design to principled graph contrastive learning.</div>
         <div class="pub-links">
           <a href="http://sites.computer.org/debull/A23june/p80.pdf" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
         </div>
         <div class="pub-tags"><span class="tag tag-survey">Survey</span></div>
       </li>
+
+      <li class="pub-section-header">Preprint</li>
+
+      <li class="pub-item first-author" data-tags="agents self-evolving memory test-time">
+        <a href="https://arxiv.org/abs/2511.20857" class="pub-title">Evo-Memory: Benchmarking LLM Agent Test-time Learning with Self-Evolving Memory</a>
+        <div class="pub-venue"><em>arXiv 2025</em></div>
+        <div class="pub-authors"><span class="me">Tianxin Wei</span>, Noveen Sachdeva, Benjamin Coleman, Zhankui He, Yuarchen Bei, Xuying Ning, Mengting Ai, Yunzhe Li, Jingrui He, Ed H. Chi, Chi Wang, Shuo Chen, Fernando Pereira, Wang-Cheng Kang, Derek Zhiyuan Cheng</div>
+        <div class="pub-insight">LLM agents that autonomously build and refine memory from experience at test time.</div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/2511.20857" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
+        </div>
+        <div class="pub-tags"><span class="tag tag-agent">Agent</span><span class="tag tag-personalization">Personalization</span></div>
+      </li>
+
+      <li class="pub-item first-author" data-tags="agents self-evolving harness">
+        <a href="https://arxiv.org/abs/2605.18747" class="pub-title">Code as Agent Harness</a>
+        <div class="pub-venue"><em>Preprint</em></div>
+        <div class="pub-authors">Xuying Ning*, Katherine Tieu*, Dongqi Fu*, <span class="me">Tianxin Wei*</span>, Zihao Li*, Yuanchen Bei*, etc.</div>
+        <div class="pub-insight">Treats executable code as a harness for agent deployment, evaluation, and improvement.</div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/2605.18747" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
+          <a href="https://code-as-harness.github.io/code-as-harness-webpage/" class="pub-link"><i class="fas fa-project-diagram"></i> Project</a>
+          <a href="https://github.com/YennNing/Awesome-Code-as-Agent-Harness-Papers" class="pub-link"><i class="fab fa-github"></i> Code</a>
+        </div>
+        <div class="pub-tags"><span class="tag tag-agent">Agent</span><span class="tag tag-llm">LLM</span></div>
+      </li>
+
+      <li class="pub-item" data-tags="agents self-evolving harness">
+        <a href="https://arxiv.org/abs/2606.01770" class="pub-title">Adaptive Auto-Harness: Sustained Self-Improvement for Agentic System Deployment on Open-Ended Task Streams</a>
+        <div class="pub-venue"><em>Preprint</em></div>
+        <div class="pub-authors">Zewen Liu, Zhan Shi, Yisi Sang, Bing He, Minhua Lin, <span class="me">Tianxin Wei</span>, Dakuo Wang, Benoit Dumoulin, Wei Jin, Hanqing Lu</div>
+        <div class="pub-insight">Sustained self-improvement for agentic systems deployed on open-ended task streams.</div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/2606.01770" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
+          <a href="https://github.com/A-EVO-Lab/a-evolve/tree/release/adaptive-auto-harness" class="pub-link"><i class="fab fa-github"></i> Code</a>
+        </div>
+        <div class="pub-tags"><span class="tag tag-agent">Agent</span><span class="tag tag-llm">LLM</span></div>
+      </li>
+
+      <li class="pub-item" data-tags="memory search-rag genrec">
+        <a href="https://arxiv.org/abs/2605.07129" class="pub-title">RRCM: Ranking-Driven Retrieval over Collaborative and Meta Memories for LLM Recommendation</a>
+        <div class="pub-venue"><em>Preprint</em></div>
+        <div class="pub-authors">Shijun Li, Wooseong Yang, Yu Wang, <span class="me">Tianxin Wei</span>, Joydeep Ghosh</div>
+        <div class="pub-insight">Ranking-driven retrieval over collaborative and metadata memories for LLM recommendation.</div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/2605.07129" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
+        </div>
+        <div class="pub-tags"><span class="tag tag-llm">LLM</span><span class="tag tag-personalization">Personalization</span><span class="tag tag-retrieval">Retrieval</span></div>
+      </li>
+
+      <li class="pub-item" data-tags="agents science">
+        <a href="https://arxiv.org/abs/2604.27351" class="pub-title">Heterogeneous Scientific Foundation Model Collaboration</a>
+        <div class="pub-venue"><em>Preprint</em></div>
+        <div class="pub-authors">Zihao Li, Jiaru Zou, Feihao Fang, Xuying Ning, Mengting Ai, <span class="me">Tianxin Wei</span>, Sirui Chen, Xiyuan Yang, Jingrui He</div>
+        <div class="pub-insight">Heterogeneous agent collaboration between language models and specialized scientific foundation models.</div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/2604.27351" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
+          <a href="https://github.com/Violet24K/Eywa" class="pub-link"><i class="fab fa-github"></i> Code</a>
+        </div>
+        <div class="pub-tags"><span class="tag tag-llm">LLM</span><span class="tag tag-multi-agent">Multi-Agent</span><span class="tag tag-application">Application</span></div>
+      </li>
+
     </ul>
   </section>
 
   <!-- Awards & Service -->
   <section id="awards" data-aos="fade-up" data-aos-duration="600">
-    <h2 class="section-title">Awards & Service</h2>
+    <h2 class="section-title"><span class="section-icon"><i class="fas fa-trophy"></i></span>Awards & Service<span class="section-sub">// recognition &amp; community</span></h2>
 
     <div class="awards-grid">
-      <div class="award-item" data-aos="fade-up" data-aos-delay="0">SIGIR 2021 Best Paper Honorable Mention</div>
-      <div class="award-item" data-aos="fade-up" data-aos-delay="50">ICLR 2026 Oral Presentation (Top 1%)</div>
-      <div class="award-item" data-aos="fade-up" data-aos-delay="100">KDD 2025 Outstanding Reviewer</div>
-      <div class="award-item" data-aos="fade-up" data-aos-delay="150">Apple Scholar in AI/ML 2024 | University Top-3 Nominee</div>
-      <div class="award-item" data-aos="fade-up" data-aos-delay="200">Amazon Internship Fellowship 2024 ($40k)</div>
-      <div class="award-item" data-aos="fade-up" data-aos-delay="250">Conference Presentation Award, UIUC 2023</div>
-      <div class="award-item" data-aos="fade-up" data-aos-delay="300">NeurIPS Scholar Award (2022, 2023)</div>
-      <div class="award-item" data-aos="fade-up" data-aos-delay="350">ICML 2023 Grant Award</div>
+      <div class="award-item"><span class="tile-icon"><i class="fas fa-award"></i></span><span>SIGIR 2021 Best Paper Honorable Mention</span></div>
+      <div class="award-item"><span class="tile-icon"><i class="fas fa-microphone"></i></span><span>ICLR 2026 Oral Presentation (Top 1%)</span></div>
+      <div class="award-item"><span class="tile-icon"><i class="fas fa-star"></i></span><span>KDD 2025 Outstanding Reviewer</span></div>
+      <div class="award-item"><span class="tile-icon"><i class="fab fa-apple"></i></span><span>Apple Scholar in AI/ML 2024 | University Top-3 Nominee</span></div>
+      <div class="award-item"><span class="tile-icon"><i class="fab fa-amazon"></i></span><span>Amazon Internship Fellowship 2024 ($40k)</span></div>
+      <div class="award-item"><span class="tile-icon"><i class="fas fa-person-chalkboard"></i></span><span>Conference Presentation Award, UIUC 2023</span></div>
+      <div class="award-item"><span class="tile-icon"><i class="fas fa-graduation-cap"></i></span><span>NeurIPS Scholar Award (2022, 2023)</span></div>
+      <div class="award-item"><span class="tile-icon"><i class="fas fa-hand-holding-dollar"></i></span><span>ICML 2023 Grant Award</span></div>
     </div>
 
-    <div class="service-text" data-aos="fade-up" data-aos-delay="100">
+    <div class="service-text">
       <strong>Program Committee / Reviewer:</strong> ICML (2021~2026), NeurIPS (2022~2026), ICLR (2023~2026), KDD (2023~2026), CIKM (2021~2024)<br>
       <strong>Journal Reviewer:</strong> Nature Communications, TPAMI, TKDD, TOIS, TKDE, TMLR
     </div>
@@ -1828,12 +2363,14 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
 
   <!-- Gallery -->
   <section id="gallery" data-aos="fade-up" data-aos-duration="600">
-    <h2 class="section-title">Gallery</h2>
+    <h2 class="section-title"><span class="section-icon"><i class="fas fa-camera"></i></span>Gallery<span class="section-sub">// life beyond research</span></h2>
     <div class="photo-gallery" id="photoGallery"></div>
     <div style="text-align:center;margin-top:16px;">
       <button id="galleryToggleBtn" style="padding:8px 24px;border:1px solid #ccc;border-radius:20px;background:#fff;cursor:pointer;font-size:0.95rem;color:#555;transition:background 0.2s;">Show more photos</button>
     </div>
   </section>
+
+  </main>
 
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox">
@@ -1846,6 +2383,15 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
 
 </div>
 
+<!-- WeChat modal -->
+<div class="wechat-modal" id="wechatModal" aria-hidden="true">
+  <div class="wechat-card" role="dialog" aria-label="WeChat QR code">
+    <button class="wechat-close" id="wechatClose" type="button" aria-label="Close">&times;</button>
+    <img src="images/wechat_qr.jpg" alt="WeChat QR code">
+    <p>Scan to add me on WeChat &middot; 扫一扫加好友</p>
+  </div>
+</div>
+
 <!-- Back to top button -->
 <button class="back-to-top" id="backToTop" title="Back to top">
   <i class="fas fa-chevron-up"></i>
@@ -1854,6 +2400,7 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
 <!-- Footer -->
 <footer>
   <div class="container">
+    <p class="footer-note">&copy; 2026 Tianxin Wei &middot; Last updated: Nov 2026</p>
     <script type="text/javascript" src="//rf.revolvermaps.com/0/0/6.js?i=5w8l886z2zy&amp;m=7&amp;c=e63100&amp;cr1=ffffff&amp;f=arial&amp;l=0&amp;bv=90&amp;lx=-420&amp;ly=420&amp;hi=20&amp;he=7&amp;hc=a8ddff&amp;rs=80" async="async"></script>
   </div>
 </footer>
@@ -1917,7 +2464,214 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
     }
   });
 
-  // Publication tag filter
+  // Background, on a dot matrix:
+  //  - Memory (teal): dots the cursor passes stay lit as a trace of dots that
+  //    fades but never fully vanishes. Touch a faded trace and every dot of it
+  //    lights up again (recall). No lines are drawn, only dots.
+  //  - RSI (violet): hill-climbing. A climber walks uphill on a dotted ridge,
+  //    restarts nearby when it reaches a local peak, and every new best peak
+  //    sends out a ripple. Once it tops the highest peak, a new landscape forms.
+  (() => {
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const GAP = 22;
+    const BASE = [168, 174, 184];
+    const TEAL = [13, 148, 136];
+    const VIOLET = [109, 93, 252];
+    let w, h, dpr, cols, rows, glow, curveE;
+    let strokes = [], ripples = [];
+    let lastMove = 0;
+    const mouse = { x: -9999, y: -9999 };
+    // hill-climbing state
+    let terrain = null, climber = 0, best = -1, bestCol = -1, tick = 0, pause = 0;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.ceil(w / GAP) + 1;
+      rows = Math.ceil(h / GAP) + 1;
+      glow = new Float32Array(cols * rows);    // cursor attention (teal)
+      curveE = new Float32Array(cols * rows);  // learning curve (violet)
+      newTerrain();
+      if (reduceMotion) draw();
+    }
+
+    // ---- memory: traces are sets of grid dots; recall re-lights a whole trace ----
+    let lastX = null, lastY = null;
+    function cellAt(x, y) {
+      const i = Math.round((x - GAP / 2) / GAP), j = Math.round((y - GAP / 2) / GAP);
+      return (i < 0 || j < 0 || i >= cols || j >= rows) ? -1 : j * cols + i;
+    }
+    function onMove(x, y, now) {
+      mouse.x = x; mouse.y = y;
+      let cur = strokes[strokes.length - 1];
+      const fresh = cur && now - lastMove < 150 && lastX !== null && Math.hypot(x - lastX, y - lastY) < 120;
+      if (!fresh || cur.cells.size > 260) {
+        cur = { cells: new Set(), e: 1 };
+        strokes.push(cur);
+        if (strokes.length > 18) strokes.shift();
+        lastX = x; lastY = y;
+      }
+      const steps = Math.max(1, Math.ceil(Math.hypot(x - lastX, y - lastY) / (GAP / 2)));
+      for (let n = 1; n <= steps; n++) {
+        const k = cellAt(lastX + ((x - lastX) * n) / steps, lastY + ((y - lastY) * n) / steps);
+        if (k >= 0) cur.cells.add(k);
+      }
+      cur.e = 1;
+      lastX = x; lastY = y; lastMove = now;
+      const here = cellAt(x, y);
+      for (const st of strokes) {                      // recall
+        if (st !== cur && st.e < 0.45 && st.cells.has(here)) {
+          st.e = 1;
+          ripples.push({ x, y, r: 0, max: 70, color: TEAL });
+        }
+      }
+    }
+
+    // ---- RSI: hill-climbing on a dotted ridge ----
+    const ridgeTop = () => h * 0.42, ridgeBottom = () => h * 0.94;
+    function newTerrain() {
+      const bumps = Array.from({ length: 5 }, () => ({
+        c: Math.random() * cols, s: cols * (0.05 + Math.random() * 0.1), a: 0.3 + Math.random() * 0.7,
+      }));
+      terrain = new Float32Array(cols);
+      let mx = 0;
+      for (let i = 0; i < cols; i++) {
+        let v = 0;
+        for (const b of bumps) v += b.a * Math.exp(-((i - b.c) ** 2) / (2 * b.s * b.s));
+        terrain[i] = v; if (v > mx) mx = v;
+      }
+      for (let i = 0; i < cols; i++) terrain[i] /= mx;            // highest peak = 1
+      climber = Math.floor(Math.random() * cols);
+      best = -1; bestCol = -1; pause = 0;
+      if (curveE) curveE.fill(0);
+    }
+    const rowOf = i => Math.round((ridgeBottom() - terrain[i] * (ridgeBottom() - ridgeTop()) - GAP / 2) / GAP);
+
+    function hillClimb() {
+      if (pause > 0) { if (--pause === 0) newTerrain(); return; }
+      if (++tick % 7) return;                                    // one step every 7 frames
+      const here = terrain[climber];
+      const l = climber > 0 ? terrain[climber - 1] : -1;
+      const r = climber < cols - 1 ? terrain[climber + 1] : -1;
+      if (l > here || r > here) {
+        climber += l > r ? -1 : 1;                               // greedy uphill step
+      } else {                                                   // local peak
+        if (here > best + 1e-3) {
+          best = here; bestCol = climber;
+          ripples.push({ x: climber * GAP + GAP / 2, y: rowOf(climber) * GAP + GAP / 2, r: 0, max: 110, color: VIOLET });
+        }
+        if (best > 0.999) { pause = 160; return; }               // reached the summit
+        const jump = Math.round((Math.random() - 0.5) * cols * 0.35);
+        climber = Math.max(0, Math.min(cols - 1, climber + jump)); // random restart
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      // memory traces -> per-dot energy (fade, but keep a faint memory)
+      const traceE = new Float32Array(cols * rows);
+      for (const st of strokes) {
+        st.e = Math.max(0.14, st.e * 0.996);
+        for (const k of st.cells) if (st.e > traceE[k]) traceE[k] = st.e;
+      }
+      // ridge, footprints, climber, best peak (all violet, in curveE)
+      for (let k = 0; k < curveE.length; k++) curveE[k] *= 0.992;
+      for (let i = 0; i < cols; i++) {
+        const k = rowOf(i) * cols + i;
+        if (k >= 0 && k < curveE.length) curveE[k] = Math.max(curveE[k], 0.22);
+      }
+      const ck = rowOf(climber) * cols + climber;
+      if (ck >= 0 && ck < curveE.length) curveE[ck] = 1;
+      if (bestCol >= 0) {
+        const bk = rowOf(bestCol) * cols + bestCol;
+        if (bk >= 0 && bk < curveE.length) curveE[bk] = Math.max(curveE[bk], 0.75);
+      }
+      // dots
+      for (let j = 0; j < rows; j++) {
+        for (let i = 0; i < cols; i++) {
+          const x = i * GAP + GAP / 2, y = j * GAP + GAP / 2;
+          const k = j * cols + i;
+          let g = glow[k] * 0.93;
+          const md = Math.hypot(x - mouse.x, y - mouse.y);
+          if (md < 55) g = Math.max(g, 1 - md / 55);
+          glow[k] = g;
+          g = Math.max(g, traceE[k] * 0.85);
+          let c = curveE[k];
+          for (const rp of ripples) {
+            const band = Math.abs(Math.hypot(x - rp.x, y - rp.y) - rp.r);
+            if (band < 10) {
+              const v = (1 - rp.r / rp.max) * (1 - band / 10);
+              if (rp.color === VIOLET) c = Math.max(c, v); else g = Math.max(g, v);
+            }
+          }
+          curveE[k] = c;
+          const e = Math.max(g, c);
+          const tint = g >= c ? TEAL : VIOLET;
+          const col = BASE.map((v, n) => (v + (tint[n] - v) * e) | 0);
+          ctx.fillStyle = `rgba(${col[0]}, ${col[1]}, ${col[2]}, ${0.42 + 0.5 * e})`;
+          ctx.beginPath();
+          ctx.arc(x, y, 1.2 + 2.1 * e, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    function step() {
+      hillClimb();
+      for (const rp of ripples) rp.r += 2;
+      ripples = ripples.filter(rp => rp.r < rp.max);
+      draw();
+      requestAnimationFrame(step);
+    }
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY, performance.now()));
+    document.addEventListener('mouseleave', () => { mouse.x = mouse.y = -9999; });
+    resize();
+    if (!reduceMotion) requestAnimationFrame(step);
+  })();
+
+  // WeChat modal
+  const wechatModal = document.getElementById('wechatModal');
+  function setWechat(open) {
+    wechatModal.classList.toggle('open', open);
+    wechatModal.setAttribute('aria-hidden', !open);
+  }
+  document.getElementById('wechatBtn').addEventListener('click', e => { e.preventDefault(); setWechat(true); });
+  document.getElementById('wechatClose').addEventListener('click', () => setWechat(false));
+  wechatModal.addEventListener('click', e => { if (e.target === wechatModal) setWechat(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setWechat(false); });
+
+  // News: show the latest few, collapse the rest
+  const NEWS_VISIBLE = 8;
+  const newsItems = document.querySelectorAll('#newsList .news-item');
+  const newsToggle = document.getElementById('newsToggle');
+  let newsExpanded = false;
+  function renderNews() {
+    newsItems.forEach((item, i) => item.classList.toggle('collapsed', !newsExpanded && i >= NEWS_VISIBLE));
+    newsToggle.textContent = newsExpanded ? 'Show less' : `Show all news (${newsItems.length - NEWS_VISIBLE} more)`;
+    newsToggle.style.display = newsItems.length > NEWS_VISIBLE ? '' : 'none';
+  }
+  newsToggle.addEventListener('click', () => {
+    newsExpanded = !newsExpanded;
+    renderNews();
+    if (!newsExpanded) document.getElementById('news').scrollIntoView({ behavior: 'smooth' });
+  });
+  renderNews();
+
+  // Publication tag filter (a button may cover several tags, space-separated)
+  function itemMatchesFilter(item, filter) {
+    if (filter === 'all') return true;
+    if (filter === 'first-author') return item.classList.contains('first-author');
+    const tags = item.dataset.tags.split(' ');
+    return filter.split(' ').some(f => tags.includes(f));
+  }
   const filterBtns = document.querySelectorAll('.filter-btn');
   const pubItems = document.querySelectorAll('.pub-item');
 
@@ -1928,9 +2682,9 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
     if (filter === 'all') {
       count = pubItems.length;
     } else {
-      count = document.querySelectorAll(`.pub-item[data-tags*="${filter}"]`).length;
+      count = [...pubItems].filter(item => itemMatchesFilter(item, filter)).length;
     }
-    btn.innerHTML += `<span class="filter-count">(${count})</span>`;
+    btn.innerHTML += `<span class="filter-count">${count}</span>`;
   });
 
   const sectionHeaders = document.querySelectorAll('.pub-section-header');
@@ -1955,12 +2709,14 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
   }
 
   const conferenceItems = getSectionItems('Conference');
-  const journalItems = getSectionItems('Journal');
-  const journalHeader = [...sectionHeaders].find(header => header.textContent.trim() === 'Journal');
+  // Sections fully hidden behind "Load more" in the default (All) view
+  const collapsedSections = ['Journal'].map(name => ({
+    header: [...sectionHeaders].find(header => header.textContent.trim() === name),
+    items: getSectionItems(name),
+  }));
+  const collapsedCount = collapsedSections.reduce((n, sec) => n + sec.items.length, 0);
 
-  function itemMatchesFilter(item, filter) {
-    return filter === 'all' || item.dataset.tags.split(' ').includes(filter);
-  }
+
 
   function updatePublications(filter) {
     pubItems.forEach(item => {
@@ -1978,11 +2734,13 @@ My research focuses on adaptive and personalized <strong>LLM agents</strong>, wi
           item.classList.add('hidden');
         }
       });
-      journalHeader.classList.add('hidden');
-      journalItems.forEach(item => item.classList.add('hidden'));
+      collapsedSections.forEach(sec => {
+        sec.header.classList.add('hidden');
+        sec.items.forEach(item => item.classList.add('hidden'));
+      });
     }
 
-    const remaining = Math.max(conferenceItems.length - CONFERENCE_VISIBLE_COUNT, 0) + journalItems.length;
+    const remaining = Math.max(conferenceItems.length - CONFERENCE_VISIBLE_COUNT, 0) + collapsedCount;
     const showLoadMore = filter === 'all' && !conferenceExpanded && remaining > 0;
     conferenceLoadMoreWrap.classList.toggle('hidden', !showLoadMore);
     conferenceLoadMore.textContent = `Load more publications (${remaining} more)`;
