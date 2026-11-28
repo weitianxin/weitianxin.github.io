@@ -1400,17 +1400,19 @@
     .ri-tags span { font-size: 12px; padding: 0 7px; line-height: 20px; }
     .ri-tags { gap: 4px; }
 
-    /* ---------- Large screens: widen the layout and scale the cards up ---------- */
+    /* ---------- Large screens: scale the whole composition proportionally ----------
+       Base: layout 1200px = sidebar 270 + gap 28 + main. Every width below is the
+       base value times the zoom, so the cards keep exactly the small-screen shape. */
     @media (min-width: 1600px) {
-      .layout { max-width: 1480px; grid-template-columns: 310px minmax(0, 1fr); gap: 34px; }
-      nav .nav-inner { max-width: 1480px; }
-      .sidebar, .main { zoom: 1.12; }
+      .layout { max-width: 1380px; padding: 37px 37px 0; grid-template-columns: 310px minmax(0, 1fr); gap: 32px; }
+      nav .nav-inner { max-width: 1380px; }
+      .sidebar, .main { zoom: 1.15; }
     }
 
     @media (min-width: 2200px) {
-      .layout { max-width: 1760px; grid-template-columns: 340px minmax(0, 1fr); gap: 40px; }
-      nav .nav-inner { max-width: 1760px; }
-      .sidebar, .main { zoom: 1.25; }
+      .layout { max-width: 1620px; padding: 43px 43px 0; grid-template-columns: 365px minmax(0, 1fr); gap: 38px; }
+      nav .nav-inner { max-width: 1620px; }
+      .sidebar, .main { zoom: 1.35; }
     }
   </style>
 </head>
