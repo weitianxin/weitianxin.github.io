@@ -1414,6 +1414,11 @@
       nav .nav-inner { max-width: 1620px; }
       .sidebar, .main { zoom: 1.35; }
     }
+
+    /* odd card count: last card spans both columns */
+    .ri-wide { grid-column: 1 / -1; }
+    .ri-wide .ri-head { margin-bottom: 0; }
+    .ri-wide { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
   </style>
 </head>
 
@@ -1470,7 +1475,7 @@
   <section id="about">
     <h2 class="section-title"><span class="section-icon"><i class="fas fa-user"></i></span>About<span class="section-sub">// research focus</span></h2>
     <p class="thesis">I build LLM agents that <em>improve themselves</em>.</p>
-    <p class="about-bio">My research focuses on adaptive and personalized <strong>LLM agents</strong>, with an emphasis on self-improving systems, long-horizon agent post-training, and continual learning. Currently, I focus on <strong>recursive self-improvement (RSI)</strong> and <strong>agent post-training</strong>.</p>
+    <p class="about-bio">My research focuses on <strong>agentic reinforcement learning</strong>, <strong>continual learning</strong>, and <strong>alignment</strong>, with the broader goal of ensuring that increasingly autonomous and self-improving AI agents remain <strong>safe, aligned, and controllable</strong> as they learn from experience.</p>
     <div class="ri-grid">
       <div class="ri-card">
         <div class="ri-head"><span class="tile-icon"><i class="fas fa-user-gear"></i></span><h3>Personalized AI Agents</h3></div>
@@ -1482,9 +1487,13 @@
       </div>
       <div class="ri-card ri-now">
         <div class="ri-head"><span class="tile-icon"><i class="fas fa-arrows-rotate"></i></span><h3>Self-Improving Agents</h3><span class="ri-badge">current focus</span></div>
-        <div class="ri-tags"><span>continual learning</span><span>agent post-training</span><span>self-evolving systems</span></div>
+        <div class="ri-tags"><span>agentic RL</span><span>continual learning</span><span>self-evolving systems</span></div>
       </div>
       <div class="ri-card">
+        <div class="ri-head"><span class="tile-icon"><i class="fas fa-shield-halved"></i></span><h3>Safe &amp; Aligned Agents</h3></div>
+        <div class="ri-tags"><span>alignment</span><span>controllability</span><span>safe self-improvement</span></div>
+      </div>
+      <div class="ri-card ri-wide">
         <div class="ri-head"><span class="tile-icon"><i class="fas fa-flask"></i></span><h3>Applications</h3></div>
         <div class="ri-tags"><span>scientific discovery</span><span>open-world AI systems</span></div>
       </div>
@@ -2292,6 +2301,19 @@
       </li>
 
       <li class="pub-section-header">Preprint</li>
+
+      <li class="pub-item first-author" data-tags="agents self-evolving memory harness post-training mllm">
+        <a href="https://arxiv.org/abs/2611.36706" class="pub-title">MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution</a>
+        <div class="pub-venue"><em>Preprint</em></div>
+        <div class="pub-authors">Litong Liu*, <span class="me">Tianxin Wei*</span>, etc.</div>
+        <div class="pub-insight">Memory agents that recursively evolve both their memory policy and their own training harness.</div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/2611.36706" class="pub-link"><i class="fas fa-file-alt"></i> Paper</a>
+          <a href="https://litong-liu.github.io/MemRSI/" class="pub-link"><i class="fas fa-project-diagram"></i> Project</a>
+          <a href="https://github.com/Litong-Liu/MemRSI" class="pub-link"><i class="fab fa-github"></i> Code</a>
+        </div>
+        <div class="pub-tags"></div>
+      </li>
 
       <li class="pub-item first-author" data-tags="agents self-evolving memory test-time">
         <a href="https://arxiv.org/abs/2511.20857" class="pub-title">Evo-Memory: Benchmarking LLM Agent Test-time Learning with Self-Evolving Memory</a>
